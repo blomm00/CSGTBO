@@ -1,162 +1,1245 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Context Sensitive Grammar untuk orang awam</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1f2a5a">
+
+<title>Context Sensitive Grammar — Belajar dengan Mudah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--navy:#1f2a5a;--bg:#f4fbff;--sun:#ffc933;--coral:#ff6b6b;--mint:#22b99a;--grape:#7c5cff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--navy);font-family:'Nunito',system-ui,sans-serif;font-size:18px;line-height:1.65}
-h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;margin:0;line-height:1.15}
-p{margin:0 0 14px;max-width:70ch}
-a{color:#4a2fd0}a:hover{color:#2d1a99}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
-button{font:inherit;color:var(--navy);cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
-header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px}
-.brand{font-family:'Fredoka',system-ui,sans-serif;font-size:22px;white-space:nowrap}
-nav{display:flex;gap:8px;overflow-x:auto;padding:6px 4px;scrollbar-width:thin}
-nav button{white-space:nowrap;border:2px solid var(--navy);border-radius:12px;padding:6px 14px;font-weight:700;font-size:16px}
-nav button.on{background:#fff!important;box-shadow:0 0 0 3px var(--sun)}
-.hero{background:var(--sun);padding:44px 24px 52px}
-.wrap{max-width:1000px;margin:0 auto}
-.hero .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
-.hero h1{font-size:60px;margin-bottom:6px}
-.note{flex:0 1 250px;background:#fff8d6;border:3px solid var(--navy);padding:16px 18px;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--navy)}
-.note p{margin:0}
-#panel{border:3px solid var(--navy);border-radius:20px;padding:32px;min-height:620px;margin:36px 0 24px;transition:background .25s}
-.pane[hidden]{display:none}
-.pane h2{font-size:34px;margin-bottom:18px}
-.card{border:3px solid var(--navy);border-radius:18px;padding:18px 22px;background:#fff}
-.btn{background:var(--navy);color:#fff;border:0;padding:12px 22px;border-radius:14px;font-weight:700}
-.opt{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:10px 16px;text-align:left}
-.opt.sel{background:var(--sun)}
-.opt.ok{background:#8fe3c7}.opt.bad{background:#ffb3b3}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.stairs{display:flex;flex-wrap:wrap;align-items:flex-end;margin:22px 0}
-.stairs>div{flex:1 1 250px;border:3px solid var(--navy);padding:18px 20px}
-.stairs h3{font-size:24px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-.stairs p:last-child{margin:0}
-.tbl{overflow-x:auto;margin:18px 0}
-table{border-collapse:collapse;min-width:560px;background:#fff;width:100%}
-td,th{padding:10px 14px;border-bottom:2px solid var(--navy);text-align:left;vertical-align:top}
-th{border-top:2px solid var(--navy)}
-.tape{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start;margin:20px 0 10px}
-.cellw{text-align:center}
-.cell{width:54px;height:54px;display:flex;align-items:center;justify-content:center;border:3px solid var(--navy);border-radius:10px;font:700 24px ui-monospace,Menlo,Consolas,monospace;background:#fff}
-.cell.h{background:var(--sun)}.cell.mk{background:#ff9f9f}.cell.blank{color:#8a93bd}
-.mark{color:#4a2fd0;font-weight:700;height:26px}
-.dots{align-self:center;font-weight:700;padding:0 4px}
-.tile{width:60px;height:60px;display:flex;align-items:center;justify-content:center;border:3px solid var(--navy);border-radius:12px;background:#fff;font:700 28px ui-monospace,Menlo,Consolas,monospace}
-.pair{display:flex;gap:6px;cursor:pointer;background:none;border:0;padding:0}
-.pair.flip .tile:last-child{background:#8fe3c7}
-.pair.shake{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.der{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:8px 14px;margin-bottom:6px;border:2px solid var(--navy);border-radius:12px;background:#fff}
-.der.cur{background:var(--sun)}
-.screen{max-width:720px;aspect-ratio:16/9;background:var(--navy);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;overflow:hidden}
-.screen iframe,.screen video{width:100%;height:100%;border:0;display:block}
-.screen video{object-fit:contain;background:#000}
-.pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
-footer{text-align:center;padding:10px 24px 40px}
-.refs li{margin-bottom:12px;max-width:75ch}
-@media(max-width:700px){.hero h1{font-size:40px}#panel{padding:20px}header{flex-direction:column;align-items:stretch;gap:4px}.pane h2{font-size:28px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
-details{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:10px 18px;margin:14px 0}
-summary{cursor:pointer;font-weight:700}
-details[open] summary{margin-bottom:8px}
-.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0 20px}
-.mini .card{padding:14px 18px}.mini p{margin:0}
-.nest{border:3px solid var(--navy);border-radius:18px;padding:12px 16px 16px;font-weight:700}
-.nest>.nest{margin-top:10px;font-weight:700}
-.cell.done{background:#d9d0ff}
-dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-dl>div{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:12px 16px}
-dt{font-weight:700;font-family:'Fredoka',system-ui,sans-serif;font-size:20px}dd{margin:0}
-.tl{list-style:none;margin:10px 0;padding:0}
-.tl li{display:flex;gap:16px;padding:8px 0;border-bottom:2px solid var(--navy)}
-.tl b{min-width:90px;color:#4a2fd0}
-input[type=text]{font:inherit;border:3px solid var(--navy);border-radius:12px;padding:9px 14px;background:#fff;color:var(--navy);width:240px;max-width:100%}
-.opt.on{background:var(--sun)}
+:root{
+  --navy:#1f2a5a;
+  --bg:#f4fbff;
+  --sun:#ffc933;
+  --coral:#ff6b6b;
+  --mint:#22b99a;
+  --grape:#7c5cff;
+
+  --white:#ffffff;
+  --muted:#697394;
+  --line:rgba(31,42,90,.15);
+  --shadow:0 12px 35px rgba(31,42,90,.09);
+  --shadow-hover:0 18px 40px rgba(31,42,90,.14);
+  --radius:20px;
+  --transition:.25s ease;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:110px;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--navy);
+  font-family:'Nunito',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+a{
+  color:var(--grape);
+}
+
+a:hover{
+  color:var(--navy);
+}
+
+h1,h2,h3,h4{
+  font-family:'Fredoka',sans-serif;
+  line-height:1.2;
+  color:var(--navy);
+}
+
+p{
+  margin:0 0 15px;
+  max-width:75ch;
+}
+
+code{
+  font-family:Consolas,monospace;
+  font-weight:800;
+  color:#5140a6;
+}
+
+::selection{
+  background:var(--sun);
+  color:var(--navy);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+  width:9px;
+  height:7px;
+}
+
+::-webkit-scrollbar-track{
+  background:var(--bg);
+}
+
+::-webkit-scrollbar-thumb{
+  background:#b5bdd6;
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:var(--navy);
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(31,42,90,.97);
+  backdrop-filter:blur(15px);
+  box-shadow:0 4px 20px rgba(31,42,90,.12);
+}
+
+.header-inner{
+  max-width:1250px;
+  margin:auto;
+  padding:12px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:white;
+  text-decoration:none;
+  flex-shrink:0;
+}
+
+.brand-icon{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  background:var(--sun);
+  color:var(--navy);
+  border-radius:12px;
+  font-size:21px;
+  font-weight:900;
+}
+
+.brand-name{
+  font-family:'Fredoka',sans-serif;
+  font-size:20px;
+  font-weight:600;
+  line-height:1.1;
+}
+
+.brand-sub{
+  font-size:10px;
+  color:#c6cee9;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  font-weight:800;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:5px 2px;
+}
+
+nav::-webkit-scrollbar{
+  display:none;
+}
+
+nav button{
+  flex-shrink:0;
+  white-space:nowrap;
+  background:transparent;
+  color:#e1e5f5;
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:13px;
+  font-weight:800;
+  transition:var(--transition);
+}
+
+nav button:hover{
+  background:rgba(255,255,255,.12);
+  color:white;
+}
+
+nav button.on{
+  background:var(--sun)!important;
+  color:var(--navy);
+  border-color:var(--sun);
+  box-shadow:0 3px 0 rgba(255,201,51,.25);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+  outline:3px solid var(--grape);
+  outline-offset:4px;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:var(--sun);
+  padding:65px 25px 75px;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  width:330px;
+  height:330px;
+  border-radius:50%;
+  border:50px solid rgba(255,255,255,.16);
+  right:-100px;
+  top:-160px;
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:rgba(255,107,107,.13);
+  right:20%;
+  bottom:-120px;
+}
+
+.wrap{
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+}
+
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 300px;
+  align-items:center;
+  gap:45px;
+  position:relative;
+  z-index:2;
+}
+
+.hero-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  border:1px solid rgba(31,42,90,.22);
+  background:rgba(255,255,255,.4);
+  border-radius:30px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-size:clamp(43px,7vw,76px);
+  letter-spacing:-2px;
+  margin:0;
+  max-width:750px;
+}
+
+.hero-line{
+  width:180px;
+  height:6px;
+  background:var(--coral);
+  border-radius:10px;
+  margin:18px 0;
+}
+
+.hero-description{
+  font-size:19px;
+  max-width:590px;
+  line-height:1.7;
+}
+
+.hero-author{
+  margin-top:25px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+}
+
+.author-icon{
+  width:39px;
+  height:39px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+  color:white;
+}
+
+.hero-note{
+  background:white;
+  border:2px solid var(--navy);
+  border-radius:20px;
+  padding:25px;
+  box-shadow:8px 8px 0 var(--navy);
+  transform:rotate(2deg);
+}
+
+.hero-note-icon{
+  font-size:35px;
+  margin-bottom:10px;
+}
+
+.hero-note h3{
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.hero-note p{
+  font-size:14px;
+  margin:0;
+}
+
+/* MAIN */
+
+main{
+  padding:0 24px;
+}
+
+#panel{
+  margin:40px 0 25px;
+  padding:45px;
+  border:1px solid var(--line);
+  border-radius:26px;
+  background:#ffe1e1;
+  box-shadow:var(--shadow);
+  min-height:600px;
+  transition:background .3s ease;
+}
+
+.pane[hidden]{
+  display:none;
+}
+
+.pane{
+  animation:fadeIn .35s ease both;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.pane h2{
+  font-size:clamp(30px,4vw,42px);
+  margin-bottom:24px;
+  letter-spacing:-.5px;
+}
+
+.pane h2:after{
+  content:"";
+  display:block;
+  width:65px;
+  height:5px;
+  border-radius:10px;
+  background:var(--coral);
+  margin-top:15px;
+}
+
+.pane h3{
+  font-size:23px;
+  margin:32px 0 12px;
+}
+
+.pane p{
+  line-height:1.85;
+}
+
+/* CARDS */
+
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:22px;
+  box-shadow:0 5px 18px rgba(31,42,90,.04);
+}
+
+.mini{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+  margin:20px 0 25px;
+}
+
+.mini .card{
+  padding:20px;
+  transition:var(--transition);
+}
+
+.mini .card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-hover);
+}
+
+.mini p{
+  margin:0;
+}
+
+/* BUTTONS */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 22px;
+  border:2px solid var(--navy);
+  border-radius:12px;
+  background:var(--navy);
+  color:white;
+  font-weight:900;
+  transition:var(--transition);
+}
+
+.btn:hover{
+  background:var(--grape);
+  border-color:var(--grape);
+  transform:translateY(-2px);
+  box-shadow:0 5px 14px rgba(124,92,255,.2);
+}
+
+.opt{
+  background:white;
+  border:2px solid var(--navy);
+  border-radius:12px;
+  padding:11px 16px;
+  color:var(--navy);
+  font-weight:800;
+  text-align:left;
+  transition:var(--transition);
+}
+
+.opt:hover:not(:disabled){
+  background:#fff0bd;
+  transform:translateY(-2px);
+}
+
+.opt.sel,.opt.on{
+  background:var(--sun);
+}
+
+.opt.ok{
+  background:#8fe3c7;
+  border-color:var(--mint);
+}
+
+.opt.bad{
+  background:#ffb3b3;
+  border-color:var(--coral);
+}
+
+.opt:disabled{
+  cursor:default;
+  opacity:1;
+}
+
+.row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+
+/* STAIRS */
+
+.stairs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  align-items:stretch;
+  margin:25px 0;
+}
+
+.stairs>div{
+  border:2px solid var(--navy);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:4px 4px 0 rgba(31,42,90,.12);
+}
+
+.stairs h3{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:22px;
+  margin:0 0 16px;
+}
+
+.stairs p{
+  font-size:14px;
+  margin-bottom:13px;
+}
+
+/* TABLE */
+
+.tbl{
+  width:100%;
+  overflow-x:auto;
+  margin:22px 0;
+  border-radius:15px;
+  border:1px solid var(--line);
+  background:white;
+}
+
+table{
+  width:100%;
+  min-width:560px;
+  border-collapse:collapse;
+  background:white;
+}
+
+td,th{
+  padding:14px 16px;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+
+th{
+  background:var(--navy);
+  color:white;
+  font-weight:900;
+}
+
+tr:last-child td{
+  border-bottom:0;
+}
+
+tr:hover td{
+  background:#f8f8ff;
+}
+
+/* NESTED BOX */
+
+.nest{
+  border:2px solid var(--navy);
+  border-radius:15px;
+  padding:14px 17px;
+  font-weight:900;
+}
+
+.nest>.nest{
+  margin-top:10px;
+}
+
+/* INTERACTIVE TAPE */
+
+.tape{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  align-items:flex-start;
+  margin:22px 0 12px;
+}
+
+.cellw{
+  text-align:center;
+}
+
+.cell{
+  width:49px;
+  height:49px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid var(--navy);
+  border-radius:9px;
+  background:white;
+  font:800 22px Consolas,monospace;
+}
+
+.cell.h{
+  background:var(--sun);
+  box-shadow:0 3px 0 var(--navy);
+}
+
+.cell.mk{
+  background:#ff9f9f;
+}
+
+.cell.blank{
+  color:#a5abc0;
+}
+
+.cell.done{
+  background:#d9d0ff;
+}
+
+.mark{
+  height:22px;
+  color:var(--grape);
+  font-weight:900;
+}
+
+.dots{
+  align-self:center;
+  font-weight:900;
+  padding:0 3px;
+}
+
+/* TILE */
+
+.tile{
+  width:58px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid var(--navy);
+  border-radius:12px;
+  background:white;
+  font:800 27px Consolas,monospace;
+}
+
+.pair{
+  display:flex;
+  gap:6px;
+  cursor:pointer;
+  background:none;
+  border:0;
+  padding:0;
+}
+
+.pair.flip .tile:last-child{
+  background:#8fe3c7;
+}
+
+.pair.shake{
+  animation:shake .4s;
+}
+
+@keyframes shake{
+  25%{transform:translateX(-8px)}
+  75%{transform:translateX(8px)}
+}
+
+/* DERIVATION */
+
+.der{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:7px 16px;
+  padding:13px 16px;
+  margin-bottom:8px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:white;
+  font-size:14px;
+}
+
+.der.cur{
+  background:#fff0bd;
+  border-color:var(--sun);
+}
+
+/* INPUT */
+
+input[type=text]{
+  width:250px;
+  max-width:100%;
+  padding:12px 15px;
+  border:2px solid var(--navy);
+  border-radius:11px;
+  background:white;
+  color:var(--navy);
+  font-size:16px;
+}
+
+/* DETAILS */
+
+details{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 20px;
+  margin:18px 0;
+  box-shadow:0 3px 12px rgba(31,42,90,.03);
+}
+
+summary{
+  cursor:pointer;
+  font-weight:900;
+}
+
+details[open] summary{
+  margin-bottom:14px;
+  color:var(--grape);
+}
+
+/* DEFINITIONS */
+
+dl{
+  margin:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:13px;
+}
+
+dl>div{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 18px;
+}
+
+dt{
+  font-family:'Fredoka',sans-serif;
+  font-size:20px;
+  font-weight:600;
+}
+
+dd{
+  margin:4px 0 0;
+  font-size:14px;
+}
+
+/* TIMELINE */
+
+.tl{
+  list-style:none;
+  margin:15px 0;
+  padding:0;
+}
+
+.tl li{
+  display:flex;
+  gap:20px;
+  padding:14px 10px;
+  border-bottom:1px solid var(--line);
+}
+
+.tl b{
+  min-width:100px;
+  color:#4a2fd0;
+  font-weight:900;
+}
+
+/* VIDEO */
+
+.screen{
+  width:100%;
+  max-width:800px;
+  aspect-ratio:16/9;
+  background:var(--navy);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+.screen iframe,.screen video{
+  width:100%;
+  height:100%;
+  display:block;
+  border:0;
+}
+
+.screen video{
+  object-fit:contain;
+  background:#000;
+}
+
+/* PAGER */
+
+.pager{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:28px;
+  margin-top:35px;
+  border-top:1px solid var(--line);
+}
+
+.pager button{
+  min-width:140px;
+  justify-content:center;
+}
+
+/* FOOTER */
+
+footer{
+  background:var(--navy);
+  color:white;
+  padding:35px 20px;
+  text-align:center;
+  margin-top:40px;
+}
+
+.footer-brand{
+  font-family:'Fredoka',sans-serif;
+  font-size:22px;
+  margin-bottom:6px;
+}
+
+footer p{
+  margin:0 auto;
+  font-size:13px;
+  color:#c8cee5;
+}
+
+/* PROGRESS */
+
+.progress-wrap{
+  height:3px;
+  background:rgba(255,255,255,.15);
+}
+
+.progress-bar{
+  height:100%;
+  width:10%;
+  background:var(--sun);
+  transition:width .3s ease;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+  .header-inner{
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    padding:10px 18px;
+  }
+
+  .brand{
+    justify-content:center;
+  }
+
+  nav{
+    justify-content:flex-start;
+    width:100%;
+  }
+
+  .hero-inner{
+    grid-template-columns:1fr 250px;
+    gap:25px;
+  }
+
+  #panel{
+    padding:30px;
+  }
+}
+
+@media(max-width:700px){
+  body{
+    font-size:15px;
+  }
+
+  .hero{
+    padding:45px 20px 55px;
+  }
+
+  .hero-inner{
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  .hero h1{
+    font-size:44px;
+    letter-spacing:-1px;
+  }
+
+  .hero-description{
+    font-size:16px;
+  }
+
+  .hero-note{
+    max-width:400px;
+    transform:none;
+  }
+
+  main{
+    padding:0 14px;
+  }
+
+  #panel{
+    padding:22px 17px;
+    margin:22px 0;
+    border-radius:18px;
+    min-height:500px;
+  }
+
+  .pane h2{
+    font-size:30px;
+  }
+
+  .pane h3{
+    font-size:21px;
+  }
+
+  .stairs{
+    grid-template-columns:1fr;
+  }
+
+  .stairs>div{
+    min-height:auto!important;
+  }
+
+  .mini{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .mini .card{
+    padding:14px;
+  }
+
+  .pager button{
+    min-width:0;
+    padding:10px 12px;
+    font-size:13px;
+  }
+
+  .cell{
+    width:39px;
+    height:42px;
+    font-size:18px;
+  }
+
+  .tl li{
+    gap:10px;
+  }
+
+  .tl b{
+    min-width:75px;
+  }
+}
+
+@media(max-width:420px){
+  .brand-name{
+    font-size:17px;
+  }
+
+  .hero h1{
+    font-size:37px;
+  }
+
+  .mini{
+    grid-template-columns:1fr;
+  }
+
+  .row{
+    gap:8px;
+  }
+
+  .opt,.btn{
+    padding:10px 13px;
+    font-size:13px;
+  }
+
+  .der{
+    gap:5px;
+    padding:10px;
+  }
+
+  .cell{
+    width:34px;
+    height:38px;
+    font-size:16px;
+  }
+
+  .pager button{
+    font-size:12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<a class="brand" href="#apa" style="color:#fff;text-decoration:none">Context Sensitive Grammar</a>
-<nav id="nav" aria-label="Navigasi bagian"></nav>
+  <div class="header-inner">
+
+    <a class="brand" href="#apa">
+      <div class="brand-icon">∑</div>
+      <div>
+        <div class="brand-name">Context Sensitive Grammar</div>
+        <div class="brand-sub">Learn · Explore · Understand</div>
+      </div>
+    </a>
+
+    <nav id="nav" aria-label="Navigasi bagian"></nav>
+
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progress"></div>
+  </div>
 </header>
 
-<div class="hero"><div class="wrap">
-<div style="flex:1 1 520px">
-<h1>Context Sensitive Grammar</h1>
-<svg width="320" height="18" viewBox="0 0 320 18" aria-hidden="true"><path d="M2 10 Q22 0 42 10 T82 10 T122 10 T162 10 T202 10 T242 10 T282 10 T318 10" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/></svg>
-<p style="font-size:22px;margin:16px 0 8px">Tata bahasa yang peka sama tetangganya, dijelaskan untuk siapa saja.</p>
-<p>Oleh <b>Aliya Artika Bahni</b></p>
-</div>
-<div class="note"><p>Klik menu di kanan atas untuk pindah bagian. Ada mainan kecil dan kuis, coba ya!</p></div>
-</div></div>
+<!-- HERO -->
 
-<main class="wrap" style="padding:0 24px">
+<section class="hero">
+  <div class="wrap hero-inner">
+
+    <div>
+      <div class="hero-label">
+        <span>✦</span>
+        <span>Belajar Teori Bahasa dan Automata</span>
+      </div>
+
+      <h1>Context Sensitive Grammar</h1>
+
+      <div class="hero-line"></div>
+
+      <p class="hero-description">
+        Tata bahasa yang peka sama tetangganya,
+        dijelaskan dengan cara sederhana, interaktif,
+        dan mudah dipahami siapa saja.
+      </p>
+
+      <div class="hero-author">
+        <div class="author-icon">A</div>
+        <div>
+          <div style="font-size:11px;color:#555f80">DIBUAT OLEH</div>
+          <div>Aliya Artika Bahni</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-note">
+      <div class="hero-note-icon">📚</div>
+      <h3>Belajar dengan cara berbeda!</h3>
+      <p>
+        Jelajahi setiap bagian, coba simulasi,
+        pelajari contoh, dan uji pemahamanmu
+        melalui kuis interaktif.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<main class="wrap">
+
 <div id="panel">
 
+<!-- APA -->
+
 <section class="pane" id="apa" hidden>
+
 <h2>Apa itu Context Sensitive Grammar?</h2>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Mulai dari “grammar”</h3>
-<p>Grammar (tata bahasa) adalah kumpulan aturan untuk menyusun kalimat yang sah. Kita memakainya tiap hari tanpa sadar: “Aku makan nasi” terdengar benar, “Nasi makan aku” terdengar aneh, karena yang kedua melanggar aturan. Komputer butuh aturan semacam itu juga, misalnya untuk memeriksa apakah kode program sudah ditulis dengan benar.</p>
+<h3>Mulai dari "grammar"</h3>
+
+<p>
+Grammar (tata bahasa) adalah kumpulan aturan untuk menyusun kalimat yang sah.
+Kita memakainya tiap hari tanpa sadar: "Aku makan nasi" terdengar benar,
+"Nasi makan aku" terdengar aneh, karena yang kedua melanggar aturan.
+Komputer butuh aturan semacam itu juga, misalnya untuk memeriksa apakah
+kode program sudah ditulis dengan benar.
+</p>
+
 <p>Dalam ilmu komputer, sebuah grammar punya empat bahan dasar:</p>
+
 <div class="mini">
-<div class="card" style="background:#ffe9a8"><p><b>Simbol akhir (terminal)</b><br>Huruf kecil. Ini “kue jadi” yang muncul di hasil akhir.</p></div>
-<div class="card" style="background:#d9d0ff"><p><b>Simbol sementara (nonterminal)</b><br>Huruf besar. Ini “adonan” yang masih harus diganti.</p></div>
-<div class="card" style="background:#bdeee1"><p><b>Simbol awal</b><br>Biasanya <code>S</code>. Semua kalimat dimulai dari sini.</p></div>
-<div class="card" style="background:#ffd5d5"><p><b>Aturan produksi</b><br>Resep penggantian: “kalau ketemu ini, ganti jadi itu”.</p></div>
+
+<div class="card" style="background:#ffe9a8">
+<p><b>Simbol akhir (terminal)</b><br>
+Huruf kecil. Ini "kue jadi" yang muncul di hasil akhir.</p>
 </div>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Empat tingkat grammar</h3>
-<p>Ahli bahasa Noam Chomsky (1956, 1959) membagi grammar menjadi empat tingkat, dari Tipe 3 yang paling sederhana sampai Tipe 0 yang paling bebas. Context Sensitive Grammar (CSG) adalah <b>Tipe 1</b>: lebih kuat dari Regular (Tipe 3) dan Context Free (Tipe 2), tapi masih punya aturan main yang ketat.</p>
+<div class="card" style="background:#d9d0ff">
+<p><b>Simbol sementara (nonterminal)</b><br>
+Huruf besar. Ini "adonan" yang masih harus diganti.</p>
+</div>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Apa yang membuatnya “peka konteks”?</h3>
+<div class="card" style="background:#bdeee1">
+<p><b>Simbol awal</b><br>
+Biasanya <code>S</code>. Semua kalimat dimulai dari sini.</p>
+</div>
+
+<div class="card" style="background:#ffd5d5">
+<p><b>Aturan produksi</b><br>
+Resep penggantian: "kalau ketemu ini, ganti jadi itu".</p>
+</div>
+
+</div>
+
+<h3>Empat tingkat grammar</h3>
+
+<p>
+Ahli bahasa Noam Chomsky (1956, 1959) membagi grammar menjadi empat tingkat,
+dari Tipe 3 yang paling sederhana sampai Tipe 0 yang paling bebas.
+Context Sensitive Grammar (CSG) adalah <b>Tipe 1</b>: lebih kuat dari
+Regular (Tipe 3) dan Context Free (Tipe 2), tapi masih punya aturan main
+yang ketat.
+</p>
+
+<h3>Apa yang membuatnya "peka konteks"?</h3>
+
 <p>Ada dua ciri CSG:</p>
+
 <p><b>1. Penggantian boleh melihat tetangga.</b> Satu kata bisa berarti lain tergantung kata di sekitarnya. Klik kalimatnya:</p>
+
 <div class="row" style="margin-bottom:12px">
 <button class="opt" data-bisa="0">Ular itu punya bisa.</button>
 <button class="opt" data-bisa="1">Aku bisa datang besok.</button>
 </div>
-<p id="bisa" style="font-weight:700">Klik salah satu kalimat di atas.</p>
-<p>Contoh lain dari bahasa Indonesia: “di” ditulis terpisah di “di rumah”, tapi menyatu di “dimakan”. Cara menulisnya ditentukan oleh kata yang menempel di sebelahnya. Ini hanya perumpamaan, tapi ide dasarnya sama: konteks menentukan hasil.</p>
-<p>Dalam grammar, ini berarti aturan seperti <code>aB → ab</code>: huruf B boleh berubah jadi b <b>hanya kalau di kirinya ada a</b>.</p>
-<p><b>2. Tulisan tidak boleh menyusut.</b> Hasil penggantian tidak boleh lebih pendek dari yang diganti. Jadi tulisan hanya bisa tetap atau bertambah panjang. Syarat ini terdengar sepele, tapi punya akibat besar: komputer selalu bisa memutuskan sebuah kalimat sah atau tidak (lihat bagian LBA).</p>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Bahasa apa saja yang bisa dibuat?</h3>
+<p id="bisa" style="font-weight:800">Klik salah satu kalimat di atas.</p>
+
+<p>
+Contoh lain dari bahasa Indonesia: "di" ditulis terpisah di "di rumah",
+tapi menyatu di "dimakan". Cara menulisnya ditentukan oleh kata yang
+menempel di sebelahnya. Ini hanya perumpamaan, tapi ide dasarnya sama:
+konteks menentukan hasil.
+</p>
+
+<p>
+Dalam grammar, ini berarti aturan seperti <code>aB → ab</code>:
+huruf B boleh berubah jadi b <b>hanya kalau di kirinya ada a</b>.
+</p>
+
+<p>
+<b>2. Tulisan tidak boleh menyusut.</b>
+Hasil penggantian tidak boleh lebih pendek dari yang diganti.
+Jadi tulisan hanya bisa tetap atau bertambah panjang.
+Syarat ini terdengar sepele, tapi punya akibat besar:
+komputer selalu bisa memutuskan sebuah kalimat sah atau tidak
+(lihat bagian LBA).
+</p>
+
+<h3>Bahasa apa saja yang bisa dibuat?</h3>
+
 <p>CSG bisa membuat pola yang tidak bisa dibuat Context Free, misalnya:</p>
-<p>• <code>aⁿbⁿcⁿ</code>: a, b, dan c jumlahnya sama dan berurutan, seperti <code>aabbcc</code>. Bayangkan pesanan “2 mie, 2 teh, 2 es krim”.<br>
-• <code>ww</code>: sebuah kata yang disalin persis, seperti <code>abab</code> atau <code>makanmakan</code>. Bentuknya mirip kata ulang dalam bahasa Indonesia, misalnya “anak-anak” atau “buku-buku”.</p>
 
-<details><summary>Definisi formal (untuk yang ingin lebih dalam)</summary>
-<p>Sebuah grammar ditulis <code>G = (N, Σ, P, S)</code>: himpunan nonterminal N, himpunan terminal Σ, himpunan aturan P, dan simbol awal S. Pada CSG, setiap aturan berbentuk <code>α → β</code> dengan α mengandung paling sedikit satu nonterminal dan panjang β ≥ panjang α. Satu pengecualian lazim: <code>S → ε</code> (kalimat kosong) diperbolehkan asal S tidak muncul di sisi kanan aturan mana pun.</p>
-<p>Bentuk yang setara adalah <code>αAβ → αγβ</code>: nonterminal A diganti dengan γ (tidak kosong) <i>hanya jika</i> berada di antara α di kiri dan β di kanan. Itulah “konteks”-nya (Chomsky, 1959). Bahasa yang dihasilkan G adalah semua string terminal w yang bisa diturunkan dari S, ditulis <code>S ⇒* w</code>.</p>
+<p>
+• <code>aⁿbⁿcⁿ</code>: a, b, dan c jumlahnya sama dan berurutan,
+seperti <code>aabbcc</code>. Bayangkan pesanan "2 mie, 2 teh, 2 es krim".<br>
+• <code>ww</code>: sebuah kata yang disalin persis, seperti
+<code>abab</code> atau <code>makanmakan</code>.
+Bentuknya mirip kata ulang dalam bahasa Indonesia, misalnya "anak-anak"
+atau "buku-buku".
+</p>
+
+<details>
+<summary>Definisi formal (untuk yang ingin lebih dalam)</summary>
+
+<p>
+Sebuah grammar ditulis <code>G = (N, Σ, P, S)</code>:
+himpunan nonterminal N, himpunan terminal Σ, himpunan aturan P,
+dan simbol awal S. Pada CSG, setiap aturan berbentuk
+<code>α → β</code> dengan α mengandung paling sedikit satu nonterminal
+dan panjang β ≥ panjang α.
+Satu pengecualian lazim: <code>S → ε</code> (kalimat kosong)
+diperbolehkan asal S tidak muncul di sisi kanan aturan mana pun.
+</p>
+
+<p>
+Bentuk yang setara adalah <code>αAβ → αγβ</code>:
+nonterminal A diganti dengan γ (tidak kosong)
+<i>hanya jika</i> berada di antara α di kiri dan β di kanan.
+Itulah "konteks"-nya (Chomsky, 1959).
+Bahasa yang dihasilkan G adalah semua string terminal w
+yang bisa diturunkan dari S, ditulis <code>S ⇒* w</code>.
+</p>
+
 </details>
 </section>
 
+<!-- BEDANYA -->
+
 <section class="pane" id="bedanya" hidden>
+
 <h2>Apa bedanya dengan Regular dan Context Free?</h2>
-<p>Cara paling mudah membandingkannya: seberapa kuat “ingatan” yang dimiliki tiap tingkat. Makin ke kanan, makin pintar.</p>
+
+<p>
+Cara paling mudah membandingkannya: seberapa kuat "ingatan"
+yang dimiliki tiap tingkat. Makin ke kanan, makin pintar.
+</p>
+
 <div class="stairs">
-<div style="min-height:300px;background:#bdeee1"><h3><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1f2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="2.5"/><path d="M16 16V5M16 16l-9 5.5M16 16l9 5.5M4 28h24"/></svg>Regular</h3>
-<p><b>Ingatan:</b> nol. Seperti pintu putar stasiun, hanya tahu sudah bayar atau belum.</p><p><b>Aturan:</b> <code>A → aB</code> atau <code>A → a</code></p><p><b>Bisa:</b> memeriksa format nomor HP, pola kata sederhana.</p><p><b>Tidak bisa:</b> menghitung tanpa batas, misalnya <code>aabb</code>.</p></div>
-<div style="min-height:370px;background:#ffe08a"><h3><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1f2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="9" rx="9" ry="2.6"/><ellipse cx="16" cy="16" rx="10" ry="2.8"/><ellipse cx="16" cy="23" rx="11" ry="3"/></svg>Context Free</h3>
-<p><b>Ingatan:</b> sebuah tumpukan, seperti tumpukan piring.</p><p><b>Aturan:</b> <code>A → apa saja</code>. Sisi kiri selalu satu huruf besar.</p><p><b>Bisa:</b> kurung buka-tutup seimbang ((())), struktur kalimat bersarang, sintaks kode program.</p><p><b>Tidak bisa:</b> menjaga tiga hitungan sekaligus (<code>aabbcc</code>) atau menyalin kata (<code>abab</code>).</p></div>
-<div style="min-height:440px;background:#d9d0ff"><h3><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1f2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z"/><circle cx="16" cy="16" r="4"/></svg>Context Sensitive</h3>
-<p><b>Ingatan:</b> bisa melirik sekitar sebelum mengganti.</p><p><b>Aturan:</b> <code>αAβ → αγβ</code>, atau lebih sederhana: sisi kiri boleh beberapa huruf dan hasil tidak boleh lebih pendek.</p><p><b>Bisa:</b> <code>aabbcc</code>, <code>abab</code>, dan semua yang bisa dibuat tingkat di bawahnya.</p><p><b>Harganya:</b> paling berat untuk diperiksa komputer.</p></div>
+
+<div style="background:#bdeee1">
+<h3>◉ Regular</h3>
+<p><b>Ingatan:</b> nol. Seperti pintu putar stasiun, hanya tahu sudah bayar atau belum.</p>
+<p><b>Aturan:</b> <code>A → aB</code> atau <code>A → a</code></p>
+<p><b>Bisa:</b> memeriksa format nomor HP, pola kata sederhana.</p>
+<p><b>Tidak bisa:</b> menghitung tanpa batas, misalnya <code>aabb</code>.</p>
 </div>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Tabel perbandingan</h3>
-<div class="tbl"><table>
+<div style="background:#ffe08a">
+<h3>▤ Context Free</h3>
+<p><b>Ingatan:</b> sebuah tumpukan, seperti tumpukan piring.</p>
+<p><b>Aturan:</b> <code>A → apa saja</code>. Sisi kiri selalu satu huruf besar.</p>
+<p><b>Bisa:</b> kurung buka-tutup seimbang ((())), struktur kalimat bersarang, sintaks kode program.</p>
+<p><b>Tidak bisa:</b> menjaga tiga hitungan sekaligus (<code>aabbcc</code>) atau menyalin kata (<code>abab</code>).</p>
+</div>
+
+<div style="background:#d9d0ff">
+<h3>◎ Context Sensitive</h3>
+<p><b>Ingatan:</b> bisa melirik sekitar sebelum mengganti.</p>
+<p><b>Aturan:</b> <code>αAβ → αγβ</code>, atau lebih sederhana: sisi kiri boleh beberapa huruf dan hasil tidak boleh lebih pendek.</p>
+<p><b>Bisa:</b> <code>aabbcc</code>, <code>abab</code>, dan semua yang bisa dibuat tingkat di bawahnya.</p>
+<p><b>Harganya:</b> paling berat untuk diperiksa komputer.</p>
+</div>
+
+</div>
+
+<h3>Tabel perbandingan</h3>
+
+<div class="tbl">
+<table>
 <tr><th></th><th>Regular</th><th>Context Free</th><th>Context Sensitive</th></tr>
 <tr><td><b>Tingkat Chomsky</b></td><td>Tipe 3</td><td>Tipe 2</td><td>Tipe 1</td></tr>
 <tr><td><b>Bentuk aturan</b></td><td><code>A → aB</code></td><td><code>A → string apa saja</code></td><td><code>αAβ → αγβ</code></td></tr>
@@ -165,42 +1248,108 @@ input[type=text]{font:inherit;border:3px solid var(--navy);border-radius:12px;pa
 <tr><td><b>Contoh bahasa</b></td><td><code>aⁿ</code></td><td><code>aⁿbⁿ</code></td><td><code>aⁿbⁿcⁿ</code>, <code>ww</code></td></tr>
 <tr><td><b>Contoh nyata</b></td><td>Format nomor HP</td><td>Kurung seimbang, sintaks program</td><td>Pesanan yang sama banyak, kata salinan</td></tr>
 <tr><td><b>Memeriksa sebuah kalimat</b></td><td>Cepat sekali</td><td>Cukup cepat</td><td>Paling berat (dalam kasus terburuk)</td></tr>
-</table></div>
+</table>
+</div>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Saling mengandung</h3>
-<p>Setiap bahasa Regular juga bisa dibuat Context Free, dan setiap bahasa Context Free juga bisa dibuat Context Sensitive. Jadi tingkatnya seperti kotak bersarang:</p>
-<div class="nest" style="background:#cfe6ff;max-width:640px">Tipe 0 · mesin Turing
-<div class="nest" style="background:#d9d0ff">Tipe 1 · Context Sensitive
-<div class="nest" style="background:#ffe08a">Tipe 2 · Context Free
-<div class="nest" style="background:#bdeee1">Tipe 3 · Regular</div></div></div></div>
-<p style="margin-top:14px">“Lebih kuat” tidak berarti “lebih bagus”. Artinya bisa menggambarkan pola yang lebih rumit, dengan harga lebih sulit diperiksa komputer. Karena itu orang memakai tingkat paling sederhana yang cukup untuk kebutuhannya.</p>
+<h3>Saling mengandung</h3>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Kenapa tingkat di bawahnya tidak cukup?</h3>
-<p><b>Regular tidak cukup untuk <code>aabb</code>.</b> Untuk memastikan jumlah a sama dengan jumlah b, kita harus mengingat berapa a yang sudah lewat, padahal jumlahnya bisa sebesar apa pun. Pintu putar tidak punya ingatan sebanyak itu.</p>
-<p><b>Context Free tidak cukup untuk <code>aabbcc</code>.</b> Bayangkan tumpukan piring. Tiap a menaruh satu piring, tiap b mengambilnya, jadi jumlah a dan b bisa dicocokkan. Tapi begitu piringnya habis, kita lupa berapa jumlahnya, sehingga tidak bisa mengecek c. CSG tidak punya masalah ini karena bisa menata ulang huruf dan melihat tetangganya.</p>
+<p>
+Setiap bahasa Regular juga bisa dibuat Context Free,
+dan setiap bahasa Context Free juga bisa dibuat Context Sensitive.
+Jadi tingkatnya seperti kotak bersarang:
+</p>
+
+<div class="nest" style="background:#cfe6ff;max-width:640px">
+Tipe 0 · mesin Turing
+<div class="nest" style="background:#d9d0ff">
+Tipe 1 · Context Sensitive
+<div class="nest" style="background:#ffe08a">
+Tipe 2 · Context Free
+<div class="nest" style="background:#bdeee1">
+Tipe 3 · Regular
+</div></div></div></div>
+
+<p style="margin-top:16px">
+"Lebih kuat" tidak berarti "lebih bagus". Artinya bisa menggambarkan
+pola yang lebih rumit, dengan harga lebih sulit diperiksa komputer.
+Karena itu orang memakai tingkat paling sederhana yang cukup untuk kebutuhannya.
+</p>
+
+<h3>Kenapa tingkat di bawahnya tidak cukup?</h3>
+
+<p>
+<b>Regular tidak cukup untuk <code>aabb</code>.</b>
+Untuk memastikan jumlah a sama dengan jumlah b, kita harus mengingat
+berapa a yang sudah lewat, padahal jumlahnya bisa sebesar apa pun.
+Pintu putar tidak punya ingatan sebanyak itu.
+</p>
+
+<p>
+<b>Context Free tidak cukup untuk <code>aabbcc</code>.</b>
+Bayangkan tumpukan piring. Tiap a menaruh satu piring, tiap b mengambilnya,
+jadi jumlah a dan b bisa dicocokkan. Tapi begitu piringnya habis,
+kita lupa berapa jumlahnya, sehingga tidak bisa mengecek c.
+CSG tidak punya masalah ini karena bisa menata ulang huruf dan melihat tetangganya.
+</p>
+
 </section>
 
+<!-- PRODUKSI -->
+
 <section class="pane" id="produksi" hidden>
+
 <h2>Bagaimana aturan produksi bekerja?</h2>
-<p>Aturan produksi bunyinya sederhana: “kalau ketemu ini, ganti jadi itu”. Huruf besar adalah <b>adonan</b> yang belum jadi, huruf kecil adalah <b>kue</b> yang sudah jadi. Kita mulai dari satu adonan bernama <code>S</code>, lalu mengganti terus sampai semuanya jadi huruf kecil. Satu kali mengganti disebut satu langkah <b>derivasi</b>, ditulis dengan tanda <code>⇒</code>.</p>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Beda bentuk aturan tiap tingkat</h3>
+<p>
+Aturan produksi bunyinya sederhana: "kalau ketemu ini, ganti jadi itu".
+Huruf besar adalah <b>adonan</b> yang belum jadi, huruf kecil adalah
+<b>kue</b> yang sudah jadi. Kita mulai dari satu adonan bernama
+<code>S</code>, lalu mengganti terus sampai semuanya jadi huruf kecil.
+Satu kali mengganti disebut satu langkah <b>derivasi</b>,
+ditulis dengan tanda <code>⇒</code>.
+</p>
+
+<h3>Beda bentuk aturan tiap tingkat</h3>
+
 <div class="mini">
-<div class="card" style="background:#bdeee1"><p><b>Regular</b><br><code>A → aB</code><br>Satu huruf besar diganti satu huruf kecil dan paling banyak satu huruf besar.</p></div>
-<div class="card" style="background:#ffe08a"><p><b>Context Free</b><br><code>A → aAb</code><br>Sisi kiri satu huruf besar, sisi kanan bebas.</p></div>
-<div class="card" style="background:#d9d0ff"><p><b>Context Sensitive</b><br><code>aB → ab</code><br>Sisi kiri boleh beberapa huruf, jadi bisa melihat tetangga.</p></div>
+
+<div class="card" style="background:#bdeee1">
+<p><b>Regular</b><br><code>A → aB</code><br>
+Satu huruf besar diganti satu huruf kecil dan paling banyak satu huruf besar.</p>
 </div>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Coba aturan peka konteksnya</h3>
+<div class="card" style="background:#ffe08a">
+<p><b>Context Free</b><br><code>A → aAb</code><br>
+Sisi kiri satu huruf besar, sisi kanan bebas.</p>
+</div>
+
+<div class="card" style="background:#d9d0ff">
+<p><b>Context Sensitive</b><br><code>aB → ab</code><br>
+Sisi kiri boleh beberapa huruf, jadi bisa melihat tetangga.</p>
+</div>
+
+</div>
+
+<h3>Coba aturan peka konteksnya</h3>
+
 <p>Aturan <code>aB → ab</code>. Klik masing-masing pasangan:</p>
-<div class="row" style="gap:30px;margin:6px 0 4px">
-<button class="pair" data-ok="1" aria-label="Pasangan a B"><div class="tile">a</div><div class="tile">B</div></button>
-<button class="pair" data-ok="0" aria-label="Pasangan c B"><div class="tile">c</div><div class="tile">B</div></button>
-</div>
-<p id="pm" style="font-weight:700">Klik salah satu pasangan.</p>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Satu grammar lengkap untuk <code>aⁿbⁿcⁿ</code></h3>
-<div class="tbl"><table>
+<div class="row" style="gap:30px;margin:15px 0">
+<button class="pair" data-ok="1" aria-label="Pasangan a B">
+<div class="tile">a</div><div class="tile">B</div>
+</button>
+
+<button class="pair" data-ok="0" aria-label="Pasangan c B">
+<div class="tile">c</div><div class="tile">B</div>
+</button>
+</div>
+
+<p id="pm" style="font-weight:800">Klik salah satu pasangan.</p>
+
+<h3>Satu grammar lengkap untuk <code>aⁿbⁿcⁿ</code></h3>
+
+<div class="tbl">
+<table>
 <tr><th>Aturan</th><th>Fungsinya</th></tr>
 <tr><td><code>S → aSBC</code></td><td>Menambah satu a, satu B, dan satu C sekaligus. Bisa diulang berkali-kali.</td></tr>
 <tr><td><code>S → aBC</code></td><td>Mengakhiri tahap menambah. Sekarang jumlah a, B, C sama.</td></tr>
@@ -209,87 +1358,267 @@ input[type=text]{font:inherit;border:3px solid var(--navy);border-radius:12px;pa
 <tr><td><code>bB → bb</code></td><td>B berikutnya boleh jadi b karena di kirinya sudah ada b.</td></tr>
 <tr><td><code>bC → bc</code></td><td>C pertama boleh jadi c karena di kirinya sudah ada b.</td></tr>
 <tr><td><code>cC → cc</code></td><td>C berikutnya boleh jadi c karena di kirinya sudah ada c.</td></tr>
-</table></div>
-<p>Jumlahnya selalu sama karena a, B, dan C selalu ditambah bersamaan. Lalu huruf besar baru boleh berubah jadi huruf kecil kalau urutannya sudah rapi dan tetangga kirinya cocok, jadi perubahan merambat dari kiri ke kanan.</p>
+</table>
+</div>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Lihat prosesnya langkah demi langkah</h3>
-<div class="row" style="margin-bottom:12px"><b>Pilih n:</b>
-<button class="opt on" data-n="1">1</button><button class="opt" data-n="2">2</button><button class="opt" data-n="3">3</button><button class="opt" data-n="4">4</button>
-<span id="nlab"></span></div>
+<p>
+Jumlahnya selalu sama karena a, B, dan C selalu ditambah bersamaan.
+Lalu huruf besar baru boleh berubah jadi huruf kecil kalau urutannya
+sudah rapi dan tetangga kirinya cocok, jadi perubahan merambat dari kiri ke kanan.
+</p>
+
+<h3>Lihat prosesnya langkah demi langkah</h3>
+
+<div class="row" style="margin-bottom:15px">
+<b>Pilih n:</b>
+<button class="opt on" data-n="1">1</button>
+<button class="opt" data-n="2">2</button>
+<button class="opt" data-n="3">3</button>
+<button class="opt" data-n="4">4</button>
+<span id="nlab"></span>
+</div>
+
 <div id="ders"></div>
-<button class="btn" id="nextStep" style="margin-top:8px"></button>
 
-<h3 style="font-size:24px;margin:22px 0 8px">Uji sendiri</h3>
+<button class="btn" id="nextStep" style="margin-top:12px"></button>
+
+<h3>Uji sendiri</h3>
+
 <p>Ketik sebuah string, lalu lihat apakah grammar di atas bisa membuatnya.</p>
-<div class="row"><input type="text" id="inp" value="aabbcc" aria-label="String yang diuji"><button class="btn" id="chk">Periksa</button></div>
-<p id="chkm" style="font-weight:700;margin-top:10px">Contoh: coba aabbcc, lalu aabbc.</p>
-<p><b>Kenapa <code>aabbc</code> tidak bisa dibuat?</b> Karena setiap langkah menambah a, B, dan C bersamaan, jadi hasil akhirnya selalu punya jumlah a, b, dan c yang sama.</p>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Kenapa tulisan tidak boleh menyusut?</h3>
-<p>Kalau tulisan tidak pernah memendek, kita tahu bahwa sekali tulisan sudah lebih panjang dari kalimat yang dicari, jalan itu pasti salah dan bisa ditinggalkan. Karena itu jumlah kemungkinan yang harus dicek terbatas, dan komputer selalu bisa memutuskan sebuah kalimat sah atau tidak. Tanpa syarat ini (Tipe 0), keputusan seperti itu tidak selalu bisa dibuat.</p>
+<div class="row">
+<input type="text" id="inp" value="aabbcc" aria-label="String yang diuji">
+<button class="btn" id="chk">Periksa</button>
+</div>
+
+<p id="chkm" style="font-weight:800;margin-top:12px">
+Contoh: coba aabbcc, lalu aabbc.
+</p>
+
+<p>
+<b>Kenapa <code>aabbc</code> tidak bisa dibuat?</b>
+Karena setiap langkah menambah a, B, dan C bersamaan,
+jadi hasil akhirnya selalu punya jumlah a, b, dan c yang sama.
+</p>
+
+<h3>Kenapa tulisan tidak boleh menyusut?</h3>
+
+<p>
+Kalau tulisan tidak pernah memendek, kita tahu bahwa sekali tulisan
+sudah lebih panjang dari kalimat yang dicari, jalan itu pasti salah
+dan bisa ditinggalkan. Karena itu jumlah kemungkinan yang harus dicek
+terbatas, dan komputer selalu bisa memutuskan sebuah kalimat sah atau tidak.
+Tanpa syarat ini (Tipe 0), keputusan seperti itu tidak selalu bisa dibuat.
+</p>
+
 </section>
-<section class="pane" id="lba" hidden>
-<h2>Mengenal Linear Bounded Automata (LBA)</h2>
-<p>Automata adalah mesin bayangan yang membaca sebuah tulisan lalu memutuskan: diterima atau ditolak. Tiap tingkat grammar punya mesin pasangannya: Regular dengan finite automata, Context Free dengan pushdown automata, dan Context Sensitive dengan <b>Linear Bounded Automata (LBA)</b>.</p>
-<h3 style="font-size:24px;margin:18px 0 8px">Bagian-bagian LBA</h3>
-<div class="mini">
-<div class="card" style="background:#ffe9a8"><p><b>Pita</b><br>Deretan kotak berisi huruf. Panjangnya hanya sebesar input.</p></div>
-<div class="card" style="background:#ffd5d5"><p><b>Tanda batas</b><br>⊢ di ujung kiri dan ⊣ di ujung kanan. Kepala tidak boleh melewatinya.</p></div>
-<div class="card" style="background:#d9d0ff"><p><b>Kepala baca-tulis</b><br>Membaca isi kotak, menulis ulang, lalu geser kiri atau kanan.</p></div>
-<div class="card" style="background:#bdeee1"><p><b>Aturan dan keadaan</b><br>Menentukan apa yang dilakukan kepala, tergantung huruf yang dibaca.</p></div>
-</div>
-<p>LBA mirip mesin Turing, tapi <b>pitanya dibatasi sepanjang input</b>. Coba gerakkan kepalanya:</p>
-<div class="tape" id="lbaTape"></div>
-<div class="row" style="margin-bottom:12px">
-<button class="opt" id="hl">‹ Kiri</button><button class="opt" id="hw">Ubah huruf</button><button class="opt" id="hr">Kanan ›</button>
-<span id="hm" style="font-weight:700">Coba dorong sampai ujung!</span>
-</div>
-<div class="card" style="background:#fff8d6;max-width:520px;margin:14px 0 18px;transform:rotate(1.5deg);box-shadow:5px 5px 0 var(--navy)"><p style="margin:0">Analogi: buku tulis dengan jumlah halaman tetap. Boleh mencoret dan menulis ulang sesuka hati, tapi tidak bisa menambah halaman.</p></div>
 
-<h3 style="font-size:24px;margin:18px 0 8px">Contoh: LBA memeriksa <code>aabbcc</code></h3>
-<p>Caranya: coret satu a, satu b, dan satu c, lalu ulangi. Kalau semuanya habis tercoret bersamaan, jumlahnya sama dan kalimat diterima. Perhatikan bahwa semua dikerjakan di pita yang sama, tanpa kotak tambahan.</p>
+<!-- LBA -->
+
+<section class="pane" id="lba" hidden>
+
+<h2>Mengenal Linear Bounded Automata (LBA)</h2>
+
+<p>
+Automata adalah mesin bayangan yang membaca sebuah tulisan lalu memutuskan:
+diterima atau ditolak. Tiap tingkat grammar punya mesin pasangannya:
+Regular dengan finite automata, Context Free dengan pushdown automata,
+dan Context Sensitive dengan <b>Linear Bounded Automata (LBA)</b>.
+</p>
+
+<h3>Bagian-bagian LBA</h3>
+
+<div class="mini">
+
+<div class="card" style="background:#ffe9a8">
+<p><b>Pita</b><br>Deretan kotak berisi huruf. Panjangnya hanya sebesar input.</p>
+</div>
+
+<div class="card" style="background:#ffd5d5">
+<p><b>Tanda batas</b><br>⊢ di ujung kiri dan ⊣ di ujung kanan. Kepala tidak boleh melewatinya.</p>
+</div>
+
+<div class="card" style="background:#d9d0ff">
+<p><b>Kepala baca-tulis</b><br>Membaca isi kotak, menulis ulang, lalu geser kiri atau kanan.</p>
+</div>
+
+<div class="card" style="background:#bdeee1">
+<p><b>Aturan dan keadaan</b><br>Menentukan apa yang dilakukan kepala, tergantung huruf yang dibaca.</p>
+</div>
+
+</div>
+
+<p>
+LBA mirip mesin Turing, tapi <b>pitanya dibatasi sepanjang input</b>.
+Coba gerakkan kepalanya:
+</p>
+
+<div class="tape" id="lbaTape"></div>
+
+<div class="row" style="margin-bottom:12px">
+<button class="opt" id="hl">‹ Kiri</button>
+<button class="opt" id="hw">Ubah huruf</button>
+<button class="opt" id="hr">Kanan ›</button>
+</div>
+
+<p id="hm" style="font-weight:800">
+Coba dorong sampai ujung!
+</p>
+
+<div class="card" style="background:#fff8d6;max-width:520px;margin:18px 0;box-shadow:4px 4px 0 var(--navy)">
+<p style="margin:0">
+Analogi: buku tulis dengan jumlah halaman tetap.
+Boleh mencoret dan menulis ulang sesuka hati, tapi tidak bisa menambah halaman.
+</p>
+</div>
+
+<h3>Contoh: LBA memeriksa <code>aabbcc</code></h3>
+
+<p>
+Caranya: coret satu a, satu b, dan satu c, lalu ulangi.
+Kalau semuanya habis tercoret bersamaan, jumlahnya sama dan kalimat diterima.
+Perhatikan bahwa semua dikerjakan di pita yang sama, tanpa kotak tambahan.
+</p>
+
 <div class="tape" id="recTape"></div>
-<p id="recMsg" style="font-weight:700"></p>
+
+<p id="recMsg" style="font-weight:800"></p>
+
 <button class="btn" id="recNext"></button>
 
-<h3 style="font-size:24px;margin:22px 0 8px">Hubungan dengan CSG</h3>
-<p>Bahasa yang bisa dibuat oleh CSG <b>persis sama</b> dengan bahasa yang bisa dikenali oleh LBA. Hubungan ini dibuktikan bertahap oleh Landweber (1963) dan Kuroda (1964).</p>
-<p>Gambaran sederhananya: untuk memeriksa sebuah kalimat, LBA menelusuri aturan secara terbalik, mulai dari kalimat lalu mencoba kembali ke <code>S</code>. Karena di arah maju tulisan tidak pernah memendek, di arah mundur tulisan tidak pernah memanjang. Jadi pita sepanjang input sudah cukup dan kepala tidak perlu keluar batas.</p>
-<details><summary>Catatan untuk yang penasaran</summary>
-<p>Secara formal, LBA adalah mesin Turing nondeterministik yang kepalanya tidak boleh bergerak keluar dari kotak yang berisi input. Pertanyaan apakah LBA deterministik sama kuatnya dengan LBA nondeterministik (“masalah LBA pertama”) belum terjawab sampai sekarang. “Masalah LBA kedua”, yaitu apakah kebalikan sebuah bahasa peka konteks tetap peka konteks, dijawab ya oleh Immerman (1988); hasil serupa ditemukan Szelepcsényi secara terpisah.</p>
+<h3>Hubungan dengan CSG</h3>
+
+<p>
+Bahasa yang bisa dibuat oleh CSG <b>persis sama</b> dengan bahasa
+yang bisa dikenali oleh LBA. Hubungan ini dibuktikan bertahap
+oleh Landweber (1963) dan Kuroda (1964).
+</p>
+
+<p>
+Gambaran sederhananya: untuk memeriksa sebuah kalimat, LBA menelusuri
+aturan secara terbalik, mulai dari kalimat lalu mencoba kembali ke
+<code>S</code>. Karena di arah maju tulisan tidak pernah memendek,
+di arah mundur tulisan tidak pernah memanjang.
+Jadi pita sepanjang input sudah cukup dan kepala tidak perlu keluar batas.
+</p>
+
+<details>
+<summary>Catatan untuk yang penasaran</summary>
+<p>
+Secara formal, LBA adalah mesin Turing nondeterministik yang kepalanya
+tidak boleh bergerak keluar dari kotak yang berisi input.
+Pertanyaan apakah LBA deterministik sama kuatnya dengan LBA nondeterministik
+("masalah LBA pertama") belum terjawab sampai sekarang.
+"Masalah LBA kedua", yaitu apakah kebalikan sebuah bahasa peka konteks
+tetap peka konteks, dijawab ya oleh Immerman (1988);
+hasil serupa ditemukan Szelepcsényi secara terpisah.
+</p>
 </details>
+
 </section>
 
+<!-- TURING -->
+
 <section class="pane" id="turing" hidden>
+
 <h2>Mengenal Mesin Turing</h2>
-<p>Mesin Turing adalah model komputer paling dasar, diperkenalkan Alan Turing (1936). Bentuknya sama seperti LBA: ada pita, kepala baca-tulis, dan aturan yang menentukan langkah berikutnya. Bedanya, <b>pitanya tidak terbatas</b>: kotak kosong terus tersedia ke kiri dan ke kanan.</p>
-<p>Walau sederhana, mesin ini diyakini mampu menghitung apa pun yang bisa dihitung komputer mana pun (dikenal sebagai tesis Church–Turing). Turing juga menunjukkan bahwa satu mesin “universal” bisa meniru mesin lain, ide yang mendasari komputer modern.</p>
-<p><b>Coba jalankan.</b> Mesin kecil ini membalik bit: 1 jadi 0, dan 0 jadi 1, bergerak ke kanan sampai bertemu kotak kosong, lalu berhenti.</p>
+
+<p>
+Mesin Turing adalah model komputer paling dasar, diperkenalkan
+Alan Turing (1936). Bentuknya sama seperti LBA: ada pita,
+kepala baca-tulis, dan aturan yang menentukan langkah berikutnya.
+Bedanya, <b>pitanya tidak terbatas</b>: kotak kosong terus tersedia
+ke kiri dan ke kanan.
+</p>
+
+<p>
+Walau sederhana, mesin ini diyakini mampu menghitung apa pun yang
+bisa dihitung komputer mana pun (dikenal sebagai tesis Church–Turing).
+Turing juga menunjukkan bahwa satu mesin "universal" bisa meniru mesin lain,
+ide yang mendasari komputer modern.
+</p>
+
+<p>
+<b>Coba jalankan.</b> Mesin kecil ini membalik bit: 1 jadi 0,
+dan 0 jadi 1, bergerak ke kanan sampai bertemu kotak kosong, lalu berhenti.
+</p>
+
 <div class="tape" id="tmTape"></div>
-<div class="row" style="margin-bottom:6px">
-<button class="btn" id="tmStep">Langkah</button><button class="btn" id="tmRun" style="background:#4a2fd0">Jalankan</button><button class="opt" id="tmReset">Ulang</button>
+
+<div class="row" style="margin-bottom:10px">
+<button class="btn" id="tmStep">Langkah</button>
+<button class="btn" id="tmRun" style="background:#4a2fd0">▶ Jalankan</button>
+<button class="opt" id="tmReset">Ulang</button>
 </div>
-<p id="tmMsg" style="font-weight:700">Tekan Langkah untuk memulai.</p>
-<h3 style="font-size:24px;margin:18px 0 8px">LBA dan mesin Turing</h3>
-<div class="tbl"><table>
+
+<p id="tmMsg" style="font-weight:800">
+Tekan Langkah untuk memulai.
+</p>
+
+<h3>LBA dan mesin Turing</h3>
+
+<div class="tbl">
+<table>
 <tr><th></th><th>LBA</th><th>Mesin Turing</th></tr>
 <tr><td><b>Pita</b></td><td>Sepanjang input saja</td><td>Tak terbatas</td></tr>
 <tr><td><b>Grammar pasangan</b></td><td>Context Sensitive (Tipe 1)</td><td>Tanpa batasan (Tipe 0)</td></tr>
 <tr><td><b>Kekuatan</b></td><td>Kuat, tapi punya batas ruang</td><td>Bisa menghitung apa pun yang bisa dihitung komputer</td></tr>
 <tr><td><b>Apakah pasti selesai?</b></td><td>Ya. Jumlah kemungkinan susunan pita terbatas, jadi keputusan diterima atau ditolak selalu didapat.</td><td>Tidak selalu. Mesin bisa berjalan selamanya.</td></tr>
-</table></div>
-<p>Karena tidak selalu selesai, tidak ada program yang bisa memeriksa secara umum apakah program lain pasti berhenti. Ini dikenal sebagai masalah berhenti (<i>halting problem</i>), bagian dari hasil Turing (1936) tentang hal-hal yang tidak bisa dihitung.</p>
-<p>Urutan kekuatannya: finite automata, pushdown automata, LBA, lalu mesin Turing. Context Sensitive Grammar berada tepat satu tingkat di bawah mesin Turing. Grammar tanpa batasan (Tipe 0) setara dengan mesin Turing (Chomsky, 1959).</p>
+</table>
+</div>
+
+<p>
+Karena tidak selalu selesai, tidak ada program yang bisa memeriksa
+secara umum apakah program lain pasti berhenti. Ini dikenal sebagai
+masalah berhenti (<i>halting problem</i>), bagian dari hasil Turing (1936)
+tentang hal-hal yang tidak bisa dihitung.
+</p>
+
+<p>
+Urutan kekuatannya: finite automata, pushdown automata, LBA,
+lalu mesin Turing. Context Sensitive Grammar berada tepat satu tingkat
+di bawah mesin Turing. Grammar tanpa batasan (Tipe 0) setara dengan
+mesin Turing (Chomsky, 1959).
+</p>
+
 </section>
 
+<!-- GUNA -->
+
 <section class="pane" id="guna" hidden>
+
 <h2>Kegunaan dan sejarah singkat</h2>
-<h3 style="font-size:24px;margin:8px 0 8px">Dipakai di mana?</h3>
-<p><b>Bahasa manusia.</b> Beberapa bahasa punya pola “saling silang” antara kata benda dan kata kerjanya yang tidak bisa digambarkan Context Free. Shieber (1985) membuktikannya pada bahasa Jerman Swiss. Itu sebabnya para ahli bahasa komputasi mencari grammar yang sedikit lebih kuat dari Context Free.</p>
-<p><b>Bahasa pemrograman.</b> Aturan seperti “variabel harus dideklarasikan sebelum dipakai” bersifat peka konteks. Dalam praktik, pemeriksaannya biasanya dikerjakan terpisah memakai daftar nama variabel, bukan grammar Context Sensitive penuh, karena yang penuh terlalu berat.</p>
-<p><b>Memahami batas komputasi.</b> CSG dan LBA menjadi patokan penting dalam teori komputasi: apa yang bisa dikerjakan jika memori dibatasi sebesar input.</p>
-<p>Catatan jujur: CSG murni jarang dipakai langsung dalam aplikasi karena memeriksa kalimatnya paling berat di antara tiga tingkat. Nilainya terutama di teori dan sebagai batas atas bagi grammar yang lebih ringan.</p>
-<h3 style="font-size:24px;margin:18px 0 8px">Garis waktu</h3>
+
+<h3>Dipakai di mana?</h3>
+
+<p>
+<b>Bahasa manusia.</b> Beberapa bahasa punya pola "saling silang"
+antara kata benda dan kata kerjanya yang tidak bisa digambarkan
+Context Free. Shieber (1985) membuktikannya pada bahasa Jerman Swiss.
+Itu sebabnya para ahli bahasa komputasi mencari grammar yang sedikit
+lebih kuat dari Context Free.
+</p>
+
+<p>
+<b>Bahasa pemrograman.</b> Aturan seperti "variabel harus dideklarasikan
+sebelum dipakai" bersifat peka konteks. Dalam praktik, pemeriksaannya
+biasanya dikerjakan terpisah memakai daftar nama variabel,
+bukan grammar Context Sensitive penuh, karena yang penuh terlalu berat.
+</p>
+
+<p>
+<b>Memahami batas komputasi.</b> CSG dan LBA menjadi patokan penting
+dalam teori komputasi: apa yang bisa dikerjakan jika memori dibatasi sebesar input.
+</p>
+
+<p>
+Catatan jujur: CSG murni jarang dipakai langsung dalam aplikasi
+karena memeriksa kalimatnya paling berat di antara tiga tingkat.
+Nilainya terutama di teori dan sebagai batas atas bagi grammar yang lebih ringan.
+</p>
+
+<h3>Garis waktu</h3>
+
 <ul class="tl">
 <li><b>1936</b><span>Turing memperkenalkan mesin Turing.</span></li>
 <li><b>1956–1959</b><span>Chomsky merumuskan tingkatan grammar Tipe 0 sampai Tipe 3.</span></li>
@@ -299,175 +1628,931 @@ input[type=text]{font:inherit;border:3px solid var(--navy);border-radius:12px;pa
 <li><b>1985</b><span>Shieber: bukti bahwa bahasa alami tidak cukup digambarkan Context Free.</span></li>
 <li><b>1987–1988</b><span>Immerman dan Szelepcsényi: kebalikan bahasa peka konteks tetap peka konteks.</span></li>
 </ul>
+
 </section>
 
+<!-- ISTILAH -->
+
 <section class="pane" id="istilah" hidden>
+
 <h2>Istilah penting</h2>
+
+<p>
+Kenali istilah berikut agar lebih mudah memahami konsep
+Context Sensitive Grammar.
+</p>
+
 <dl>
+
 <div><dt>Grammar</dt><dd>Kumpulan aturan untuk menyusun kalimat yang sah.</dd></div>
 <div><dt>Alfabet</dt><dd>Himpunan simbol dasar yang dipakai, misalnya {a, b, c}.</dd></div>
 <div><dt>Terminal</dt><dd>Simbol akhir (huruf kecil) yang muncul di hasil.</dd></div>
 <div><dt>Nonterminal</dt><dd>Simbol sementara (huruf besar) yang harus diganti.</dd></div>
 <div><dt>Simbol awal</dt><dd>Nonterminal tempat semua penurunan dimulai, biasanya S.</dd></div>
-<div><dt>Aturan produksi</dt><dd>Aturan penggantian berbentuk “ini jadi itu” (α → β).</dd></div>
+<div><dt>Aturan produksi</dt><dd>Aturan penggantian berbentuk "ini jadi itu" (α → β).</dd></div>
 <div><dt>Derivasi</dt><dd>Rangkaian langkah penggantian dari S sampai jadi kalimat akhir.</dd></div>
 <div><dt>Bahasa</dt><dd>Himpunan semua kalimat yang bisa dibuat sebuah grammar.</dd></div>
 <div><dt>Non-contracting</dt><dd>Sifat aturan yang tidak pernah memendekkan tulisan.</dd></div>
 <div><dt>Automata</dt><dd>Mesin bayangan yang memutuskan sebuah kalimat diterima atau ditolak.</dd></div>
 <div><dt>Pita dan kepala</dt><dd>Tempat menulis dan alat yang membaca, menulis, serta bergeser di atasnya.</dd></div>
 <div><dt>Nondeterministik</dt><dd>Mesin yang boleh punya beberapa pilihan langkah sekaligus.</dd></div>
+
 </dl>
+
 </section>
+
+<!-- KUIS -->
 
 <section class="pane" id="kuis" hidden>
+
 <h2>Kuis: sudah paham?</h2>
+
+<p>
+Uji pemahamanmu tentang Context Sensitive Grammar
+melalui tiga pertanyaan berikut.
+</p>
+
 <div id="quiz"></div>
+
 </section>
+
+<!-- VIDEO -->
 
 <section class="pane" id="video" hidden>
+
 <h2>Versi video</h2>
-<p>Kalau lebih enak mendengar daripada membaca, ini penjelasan lisan dengan animasi.</p>
-<div class="screen" id="screen" style="margin:20px 0 16px"></div>
+
+<p>
+Kalau lebih enak mendengar daripada membaca,
+ini penjelasan lisan dengan animasi.
+</p>
+
+<div class="screen" id="screen" style="margin:25px 0"></div>
+
 </section>
+
+<!-- SUMBER -->
 
 <section class="pane" id="sumber" hidden>
+
 <h2>Sumber bacaan</h2>
+
+<p>
+Referensi yang digunakan untuk menyusun materi pembelajaran ini:
+</p>
+
 <ol class="refs">
+
 <li>Chomsky, N. (1956). Three models for the description of language. <i>IRE Transactions on Information Theory, 2</i>(3), 113–124.</li>
+
 <li>Chomsky, N. (1959). On certain formal properties of grammars. <i>Information and Control, 2</i>(2), 137–167.</li>
+
 <li>Immerman, N. (1988). Nondeterministic space is closed under complementation. <i>SIAM Journal on Computing, 17</i>(5), 935–938.</li>
-<li>Kuroda, S.-Y. (1964). Classes of languages and linear-bounded automata. <i>Information and Control, 7</i>(2), 207–223. <a href="https://doi.org/10.1016/S0019-9958(64)90120-2">https://doi.org/10.1016/S0019-9958(64)90120-2</a></li>
-<li>Landweber, P. S. (1963). Three theorems on phrase structure grammars of type 1. <i>Information and Control, 6</i>(2), 131–136. <a href="https://doi.org/10.1016/S0019-9958(63)90169-4">https://doi.org/10.1016/S0019-9958(63)90169-4</a></li>
-<li>Shieber, S. M. (1985). Evidence against the context-freeness of natural language. <i>Linguistics and Philosophy, 8</i>(3), 333–343. <a href="https://doi.org/10.1007/BF00630917">https://doi.org/10.1007/BF00630917</a></li>
+
+<li>Kuroda, S.-Y. (1964). Classes of languages and linear-bounded automata. <i>Information and Control, 7</i>(2), 207–223. <a href="https://doi.org/10.1016/S0019-9958(64)90120-2" target="_blank" rel="noopener">DOI</a></li>
+
+<li>Landweber, P. S. (1963). Three theorems on phrase structure grammars of type 1. <i>Information and Control, 6</i>(2), 131–136. <a href="https://doi.org/10.1016/S0019-9958(63)90169-4" target="_blank" rel="noopener">DOI</a></li>
+
+<li>Shieber, S. M. (1985). Evidence against the context-freeness of natural language. <i>Linguistics and Philosophy, 8</i>(3), 333–343. <a href="https://doi.org/10.1007/BF00630917" target="_blank" rel="noopener">DOI</a></li>
+
 <li>Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. <i>Proceedings of the London Mathematical Society, s2-42</i>(1), 230–265.</li>
+
 </ol>
-<p style="margin-top:24px">Disusun oleh <b>Aliya Artika Bahni</b>.</p>
+
+<div class="card" style="margin-top:25px;background:#fff8d6">
+<p style="margin:0">
+<b>Disusun oleh</b><br>
+Aliya Artika Bahni
+</p>
+</div>
+
 </section>
 
-<div class="pager"><button class="opt" id="prev">‹ Sebelumnya</button><button class="opt" id="next">Berikutnya ›</button></div>
+<!-- PAGE NAVIGATION -->
+
+<div class="pager">
+<button class="opt" id="prev">← Sebelumnya</button>
+<button class="opt" id="next">Berikutnya →</button>
+</div>
+
 </div>
 </main>
-<footer>Context Sensitive Grammar untuk orang awam · Aliya Artika Bahni</footer>
+
+<footer>
+<div class="footer-brand">Context Sensitive Grammar</div>
+<p>Belajar Teori Bahasa dan Automata dengan cara yang lebih sederhana.</p>
+<p style="margin-top:12px">© 2026 · Aliya Artika Bahni</p>
+</footer>
+
 <script>
- 
-const SEC=[["apa","Apa itu CSG?","#ff9f9f","#ffe1e1"],["bedanya","Bedanya","#7fe0c8","#d5f5ed"],["produksi","Aturan produksi","#c9bdff","#ece7ff"],["lba","LBA","#ffd966","#fff1c2"],["turing","Mesin Turing","#9fd3ff","#e0f0ff"],["guna","Kegunaan","#c8e88a","#eef8d8"],["istilah","Istilah","#ffc2a8","#ffe6da"],["kuis","Kuis","#ffb3c7","#ffe3ea"],["video","Video","#b9c4ff","#e7eaff"],["sumber","Sumber","#cfe3dc","#eef5f2"]];
+
+/* ==========================================
+   NAVIGATION SYSTEM
+========================================== */
+
+const SEC=[
+["apa","Apa itu CSG?","#ff9f9f","#ffe1e1"],
+["bedanya","Perbandingan","#7fe0c8","#d5f5ed"],
+["produksi","Aturan Produksi","#c9bdff","#ece7ff"],
+["lba","Linear Bounded Automata","#ffd966","#fff1c2"],
+["turing","Mesin Turing","#9fd3ff","#e0f0ff"],
+["guna","Kegunaan","#c8e88a","#eef8d8"],
+["istilah","Istilah","#ffc2a8","#ffe6da"],
+["kuis","Kuis","#ffb3c7","#ffe3ea"],
+["video","Video","#b9c4ff","#e7eaff"],
+["sumber","Sumber","#cfe3dc","#eef5f2"]
+];
+
 const $=s=>document.querySelector(s);
+
 let cur=0;
+let navigationLock=false;
+
 const nav=$("#nav");
-SEC.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s[1];b.style.background=s[2];b.onclick=()=>go(i);nav.appendChild(b)});
-function go(i,keep){
+
+SEC.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.textContent=s[1];
+  b.type="button";
+  b.onclick=()=>go(i);
+  nav.appendChild(b);
+});
+
+function go(i,updateHistory=true){
+
+  if(i<0 || i>=SEC.length) return;
+
   cur=i;
-  SEC.forEach((s,k)=>document.getElementById(s[0]).hidden=k!==i);
-  [...nav.children].forEach((b,k)=>b.classList.toggle("on",k===i));
+
+  SEC.forEach((s,k)=>{
+    const pane=document.getElementById(s[0]);
+    pane.hidden=k!==i;
+  });
+
+  [...nav.children].forEach((b,k)=>{
+    b.classList.toggle("on",k===i);
+    if(k===i){
+      b.setAttribute("aria-current","page");
+    }else{
+      b.removeAttribute("aria-current");
+    }
+  });
+
   $("#panel").style.background=SEC[i][3];
+
   $("#prev").style.visibility=i===0?"hidden":"visible";
   $("#next").style.visibility=i===SEC.length-1?"hidden":"visible";
-  if(!keep)history.replaceState(null,"","#"+SEC[i][0]);
-  nav.children[i].scrollIntoView({inline:"center",block:"nearest"});
-  window.scrollTo({top:0});
+
+  $("#progress").style.width=((i+1)/SEC.length*100)+"%";
+
+  if(updateHistory){
+    const hash="#"+SEC[i][0];
+
+    if(location.hash!==hash){
+      history.pushState({section:i},"",hash);
+    }
+  }
+
+  nav.children[i].scrollIntoView({
+    behavior:"smooth",
+    inline:"center",
+    block:"nearest"
+  });
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
 }
-$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
-function fromHash(){const k=SEC.findIndex(s=>"#"+s[0]===location.hash);go(k<0?0:k,true)}
-addEventListener("hashchange",fromHash);
+
+function fromHash(){
+
+  const k=SEC.findIndex(s=>"#"+s[0]===location.hash);
+
+  go(k<0?0:k,false);
+
+}
+
+$("#prev").onclick=()=>go(cur-1);
+$("#next").onclick=()=>go(cur+1);
+
+window.addEventListener("popstate",fromHash);
+window.addEventListener("hashchange",fromHash);
+
+window.addEventListener("keydown",e=>{
+
+  if(e.altKey || e.ctrlKey || e.metaKey) return;
+
+  if(e.target.matches("input,textarea,button")) return;
+
+  if(e.key==="ArrowRight" && cur<SEC.length-1){
+    go(cur+1);
+  }
+
+  if(e.key==="ArrowLeft" && cur>0){
+    go(cur-1);
+  }
+
+});
+
+/* ==========================================
+   BISA INTERACTION
+========================================== */
+
+document.querySelectorAll("[data-bisa]").forEach(b=>{
+
+  b.onclick=()=>{
+
+    document.querySelectorAll("[data-bisa]").forEach(x=>{
+      x.classList.toggle("on",x===b);
+    });
+
+    $("#bisa").textContent=
+      ["Di sini 'bisa' artinya racun.","Di sini 'bisa' artinya mampu."][b.dataset.bisa];
+
+  };
+
+});
+
+/* ==========================================
+   CONTEXT SENSITIVE RULE
+========================================== */
+
+document.querySelectorAll(".pair").forEach(p=>{
+
+  p.onclick=()=>{
+
+    const t=p.lastElementChild;
+    const m=$("#pm");
+
+    if(p.dataset.ok==="1"){
+
+      const f=p.classList.toggle("flip");
+
+      t.textContent=f?"b":"B";
+
+      m.textContent=f
+        ?"Di kirinya ada a, jadi B boleh jadi b."
+        :"Balik lagi jadi B. Coba klik lagi!";
+
+    }else{
+
+      p.classList.remove("shake");
+
+      void p.offsetWidth;
+
+      p.classList.add("shake");
+
+      m.textContent="Di kirinya c, bukan a. B tetap B.";
+
+    }
+
+  };
+
+});
+
+/* ==========================================
+   DERIVATION GENERATOR
+========================================== */
+
+function mkDer(n){
+
+  const o=[["S","mulai","Satu adonan awal."]];
+
+  let s="S";
+
+  for(let i=1;i<n;i++){
+
+    s=s.replace("S","aSBC");
+
+    o.push([
+      s,
+      "S → aSBC",
+      "Tambah satu a, satu B, satu C. Adonan bertambah."
+    ]);
+
+  }
+
+  s=s.replace("S","aBC");
+
+  o.push([
+    s,
+    "S → aBC",
+    "S terakhir diganti dan hilang. Jumlah a, B, C sudah sama."
+  ]);
+
+  while(s.includes("CB")){
+
+    s=s.replace("CB","BC");
+
+    o.push([
+      s,
+      "CB → BC",
+      "Rapikan urutan: B digeser ke kiri, C ke kanan."
+    ]);
+
+  }
+
+  const R=[
+    ["aB","ab","B jadi b karena di kirinya ada a."],
+    ["bB","bb","B jadi b karena di kirinya ada b."],
+    ["bC","bc","C jadi c karena di kirinya ada b."],
+    ["cC","cc","C jadi c karena di kirinya ada c."]
+  ];
+
+  for(;;){
+
+    const r=R.find(x=>s.includes(x[0]));
+
+    if(!r) break;
+
+    s=s.replace(r[0],r[1]);
+
+    o.push([s,r[0]+" → "+r[1],r[2]]);
+
+  }
+
+  return o;
+
+}
+
+let nn=1;
+let D=mkDer(1);
+let step=1;
+
+function rd(){
+
+  $("#ders").innerHTML=D.slice(0,step).map((r,i)=>`
+
+    <div class="der ${i===step-1?"cur":""}">
+
+      <code style="font-size:19px;min-width:120px">${r[0]}</code>
+
+      <code style="min-width:100px">${r[1]}</code>
+
+      <span>${r[2]}</span>
+
+    </div>
+
+  `).join("");
+
+  $("#nextStep").textContent=
+    step>=D.length?"↻ Ulangi dari awal":"Langkah berikutnya →";
+
+  $("#nlab").textContent=
+    "Hasil akhir: "+"a".repeat(nn)+"b".repeat(nn)+"c".repeat(nn);
+
+}
+
+$("#nextStep").onclick=()=>{
+
+  step=step>=D.length?1:step+1;
+
+  rd();
+
+};
+
+document.querySelectorAll("[data-n]").forEach(b=>{
+
+  b.onclick=()=>{
+
+    nn=+b.dataset.n;
+
+    D=mkDer(nn);
+
+    step=1;
+
+    document.querySelectorAll("[data-n]").forEach(x=>{
+      x.classList.toggle("on",x===b);
+    });
+
+    rd();
+
+  };
+
+});
+
+rd();
+
+/* ==========================================
+   STRING CHECKER
+========================================== */
+
+$("#chk").onclick=()=>{
+
+  const v=$("#inp").value.trim().toLowerCase();
+
+  const m=v.match(/^(a+)(b+)(c+)$/);
+
+  let t;
+
+  if(!v){
+
+    t="Ketik dulu sebuah string, misalnya aabbcc.";
+
+  }else if(
+    m &&
+    m[1].length===m[2].length &&
+    m[2].length===m[3].length
+  ){
+
+    t="✓ '"+v+"' bisa dibuat: ada "+m[1].length+
+      " a, "+m[2].length+" b, dan "+m[3].length+
+      " c, urutannya benar.";
+
+  }else{
+
+    t="✗ '"+v+"' tidak bisa dibuat. Syaratnya: semua a dulu, lalu b, lalu c, dan jumlahnya sama.";
+
+  }
+
+  $("#chkm").textContent=t;
+
+};
+
+$("#inp").addEventListener("keydown",e=>{
+  if(e.key==="Enter") $("#chk").click();
+});
+
+/* ==========================================
+   LBA INTERACTIVE TAPE
+========================================== */
+
+const LT=["⊢","a","a","b","b","c","c","⊣"];
+
+let hp=1;
 
 function drawTape(id,arr,h,mk,dots){
-  $("#"+id).innerHTML=(dots?'<span class="dots">…</span>':'')+arr.map((c,i)=>`<div class="cellw"><div class="cell${i===h?" h":""}${mk&&mk.includes(i)?" mk":""}${c==="·"?" blank":""}${"XYZ".includes(c)?" done":""}">${c}</div><div class="mark">${i===h?"▲":""}</div></div>`).join("")+(dots?'<span class="dots">…</span>':'');
+
+  $("#"+id).innerHTML=
+
+    (dots?'<span class="dots">…</span>':"")+
+
+    arr.map((c,i)=>`
+
+      <div class="cellw">
+
+        <div class="cell
+          ${i===h?"h":""}
+          ${mk&&mk.includes(i)?"mk":""}
+          ${c==="·"?"blank":""}
+          ${"XYZ".includes(c)?"done":""}
+        ">${c}</div>
+
+        <div class="mark">${i===h?"▲":""}</div>
+
+      </div>
+
+    `).join("")+
+
+    (dots?'<span class="dots">…</span>':"");
+
 }
-// "bisa"
-document.querySelectorAll("[data-bisa]").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("[data-bisa]").forEach(x=>x.classList.toggle("on",x===b));
-  $("#bisa").textContent=["Di sini “bisa” artinya racun.","Di sini “bisa” artinya mampu."][b.dataset.bisa];
-});
-// aB -> ab
-document.querySelectorAll(".pair").forEach(p=>p.onclick=()=>{
-  const t=p.lastElementChild,m=$("#pm");
-  if(p.dataset.ok==="1"){const f=p.classList.toggle("flip");t.textContent=f?"b":"B";m.textContent=f?"Di kirinya ada a, jadi B boleh jadi b.":"Balik lagi jadi B. Coba klik lagi!"}
-  else{p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake");m.textContent="Di kirinya c, bukan a. B tetap B."}
-});
-// derivation generator for a^n b^n c^n
-function mkDer(n){
-  const o=[["S","mulai","Satu adonan awal."]];let s="S";
-  for(let i=1;i<n;i++){s=s.replace("S","aSBC");o.push([s,"S → aSBC","Tambah satu a, satu B, satu C. Adonan bertambah."])}
-  s=s.replace("S","aBC");o.push([s,"S → aBC","S terakhir diganti dan hilang. Jumlah a, B, C sudah sama."]);
-  while(s.includes("CB")){s=s.replace("CB","BC");o.push([s,"CB → BC","Rapikan urutan: B digeser ke kiri, C ke kanan."])}
-  const R=[["aB","ab","B jadi b karena di kirinya ada a."],["bB","bb","B jadi b karena di kirinya ada b."],["bC","bc","C jadi c karena di kirinya ada b."],["cC","cc","C jadi c karena di kirinya ada c."]];
-  for(;;){const r=R.find(x=>s.includes(x[0]));if(!r)break;s=s.replace(r[0],r[1]);o.push([s,r[0]+" → "+r[1],r[2]])}
-  return o;
+
+function rl(){
+
+  drawTape("lbaTape",LT,hp,[0,7]);
+
 }
-let nn=1,D=mkDer(1),step=1;
-function rd(){
-  $("#ders").innerHTML=D.slice(0,step).map((r,i)=>`<div class="der${i===step-1?" cur":""}"><code style="font-size:22px;min-width:130px">${r[0]}</code><code style="min-width:100px">${r[1]}</code><span>${r[2]}</span></div>`).join("");
-  $("#nextStep").textContent=step>=D.length?"Ulangi dari awal":"Langkah berikutnya";
-  $("#nlab").textContent="Hasil akhir: "+"a".repeat(nn)+"b".repeat(nn)+"c".repeat(nn);
+
+function mv(d){
+
+  const n=hp+d;
+
+  if(n<1 || n>6){
+
+    $("#hm").textContent="Mentok! Kepala tidak boleh keluar dari batas.";
+
+  }else{
+
+    hp=n;
+
+    $("#hm").textContent="Kepala sekarang di kotak ke-"+n+".";
+
+    rl();
+
+  }
+
 }
-$("#nextStep").onclick=()=>{step=step>=D.length?1:step+1;rd()};
-document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{nn=+b.dataset.n;D=mkDer(nn);step=1;document.querySelectorAll("[data-n]").forEach(x=>x.classList.toggle("on",x===b));rd()});
-rd();
-$("#chk").onclick=()=>{
-  const v=$("#inp").value.trim().toLowerCase(),m=v.match(/^(a+)(b+)(c+)$/);let t;
-  if(!v)t="Ketik dulu sebuah string, misalnya aabbcc.";
-  else if(m&&m[1].length===m[2].length&&m[2].length===m[3].length)t="“"+v+"” bisa dibuat: ada "+m[1].length+" a, "+m[2].length+" b, dan "+m[3].length+" c, urutannya benar.";
-  else t="“"+v+"” tidak bisa dibuat. Syaratnya: semua a dulu, lalu b, lalu c, dan jumlahnya sama.";
-  $("#chkm").textContent=t;
+
+$("#hl").onclick=()=>mv(-1);
+$("#hr").onclick=()=>mv(1);
+
+$("#hw").onclick=()=>{
+
+  const L=["a","b","c"];
+
+  LT[hp]=L[(L.indexOf(LT[hp])+1)%3];
+
+  $("#hm").textContent="Huruf di kotak ke-"+hp+" jadi '"+LT[hp]+"'.";
+
+  rl();
+
 };
-// LBA toy
-const LT=["⊢","a","a","b","b","c","c","⊣"];let hp=1;
-function rl(){drawTape("lbaTape",LT,hp,[0,7])}
-function mv(d){const n=hp+d;if(n<1||n>6){$("#hm").textContent="Mentok! Kepala tidak boleh keluar dari batas."}else{hp=n;$("#hm").textContent="Kepala sekarang di kotak ke-"+n+".";rl()}}
-$("#hl").onclick=()=>mv(-1);$("#hr").onclick=()=>mv(1);
-$("#hw").onclick=()=>{const L=["a","b","c"];LT[hp]=L[(L.indexOf(LT[hp])+1)%3];$("#hm").textContent="Huruf di kotak ke-"+hp+" jadi “"+LT[hp]+"”.";rl()};
+
 rl();
-// LBA recognizer
+
+/* ==========================================
+   LBA RECOGNIZER
+========================================== */
+
 const E=["⊢","a","a","b","b","c","c","⊣"];
+
 const RS=[
-{t:E,h:1,m:"Mulai di kotak pertama. Aturannya: tandai satu a, satu b, dan satu c, lalu ulangi."},
-{t:["⊢","X","a","b","b","c","c","⊣"],h:1,m:"Tandai a pertama dengan X."},
-{t:["⊢","X","a","Y","b","c","c","⊣"],h:3,m:"Geser ke kanan, cari b pertama yang belum ditandai, tandai Y."},
-{t:["⊢","X","a","Y","b","Z","c","⊣"],h:5,m:"Geser lagi, cari c pertama, tandai Z."},
-{t:["⊢","X","a","Y","b","Z","c","⊣"],h:1,m:"Kembali ke kiri untuk mengulang."},
-{t:["⊢","X","X","Y","b","Z","c","⊣"],h:2,m:"Tandai a berikutnya dengan X."},
-{t:["⊢","X","X","Y","Y","Z","c","⊣"],h:4,m:"Tandai b berikutnya dengan Y."},
-{t:["⊢","X","X","Y","Y","Z","Z","⊣"],h:6,m:"Tandai c berikutnya dengan Z."},
-{t:["⊢","X","X","Y","Y","Z","Z","⊣"],h:7,m:"Tidak ada a, b, atau c yang tersisa, dan jumlahnya pas. Diterima!"}];
-let ri=0;
-function rr(){drawTape("recTape",RS[ri].t,RS[ri].h,[0,7]);$("#recMsg").textContent=RS[ri].m;$("#recNext").textContent=ri>=RS.length-1?"Ulangi dari awal":"Langkah berikutnya"}
-$("#recNext").onclick=()=>{ri=ri>=RS.length-1?0:ri+1;rr()};rr();
-// Turing
-const T0=["·","·","1","0","1","1","·","·","·","·"];let tp,th,tdone,timer;
-function rt(){drawTape("tmTape",tp,th,null,true)}
-function tr(){clearInterval(timer);tp=T0.slice();th=2;tdone=false;rt();$("#tmMsg").textContent="Tekan Langkah untuk memulai."}
-function ts(){if(tdone)return false;const c=tp[th];
-  if(c==="·"){tdone=true;$("#tmMsg").textContent="Kotak kosong, mesin berhenti. Hasilnya 0100: semua bit sudah terbalik.";rt();return false}
-  const w=c==="1"?"0":"1";tp[th]=w;th++;$("#tmMsg").textContent="Membaca “"+c+"”, menulis “"+w+"”, geser ke kanan.";rt();return true}
-$("#tmStep").onclick=ts;$("#tmReset").onclick=tr;
-$("#tmRun").onclick=()=>{if(tdone)tr();clearInterval(timer);timer=setInterval(()=>{if(!ts())clearInterval(timer)},700)};
-tr();
-// Quiz
-const QZ=[
-{q:"Apa yang membuat Context Sensitive Grammar disebut “peka konteks”?",o:["Aturannya hanya boleh dipakai satu kali","Penggantian simbol boleh bergantung pada simbol di sekitarnya","Hasil penggantian boleh lebih pendek dari aslinya","Tidak memakai aturan sama sekali"],a:1,e:"Pada aturan seperti aB → ab, B hanya berubah jadi b kalau di kirinya ada a. Itulah ketergantungan pada tetangga."},
-{q:"Bahasa mana yang bisa dibuat Context Sensitive Grammar, tapi tidak bisa oleh Context Free Grammar?",o:["aaa… (a berulang)","aabb (a dan b sama banyak)","aabbcc (a, b, c sama banyak)","((())) (kurung seimbang)"],a:2,e:"Tumpukan pada Context Free hanya bisa menjaga satu hitungan, jadi tidak cukup untuk menjaga a, b, dan c sekaligus."},
-{q:"Apa yang membedakan Linear Bounded Automata (LBA) dari mesin Turing?",o:["LBA tidak punya kepala baca-tulis","Pita LBA dibatasi sepanjang input, pita mesin Turing tidak terbatas","LBA lebih kuat dari mesin Turing","LBA tidak bisa menulis ulang isi kotak"],a:1,e:"Keduanya punya pita dan kepala. Bedanya, LBA tidak boleh keluar dari batas input, sedangkan mesin Turing punya pita tanpa batas."}];
-let qi=0,qs=0,qa=-1;
-function rq(){
-  const el=$("#quiz");
-  if(qi>=QZ.length){el.innerHTML=`<div class="card"><h3 style="font-size:28px;margin-bottom:8px">Skor kamu: ${qs} dari ${QZ.length}</h3><p>${qs===3?"Mantap, kamu sudah paham!":qs===2?"Hampir sempurna. Baca lagi bagian yang terlewat.":"Tenang, coba baca ulang bagian di atas lalu ulangi kuisnya."}</p><button class="btn" id="qr">Ulangi kuis</button></div>`;$("#qr").onclick=()=>{qi=0;qs=0;qa=-1;rq()};return}
-  const q=QZ[qi];
-  el.innerHTML=`<p style="font-weight:700">Soal ${qi+1} dari ${QZ.length}</p><div class="card" style="margin-bottom:14px"><p style="margin:0;font-size:20px"><b>${q.q}</b></p></div><div style="display:grid;gap:10px;max-width:720px">${q.o.map((t,i)=>`<button class="opt${qa>=0?(i===q.a?" ok":i===qa?" bad":""):""}" data-i="${i}" ${qa>=0?"disabled":""}>${t}</button>`).join("")}</div>${qa>=0?`<p style="margin-top:16px"><b>${qa===q.a?"Benar!":"Belum tepat."}</b> ${q.e}</p><button class="btn" id="qn">${qi===QZ.length-1?"Lihat skor":"Soal berikutnya"}</button>`:""}`;
-  el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{qa=+b.dataset.i;if(qa===q.a)qs++;rq()});
-  const n=$("#qn");if(n)n.onclick=()=>{qi++;qa=-1;rq()};
+
+{
+t:E,
+h:1,
+m:"Mulai di kotak pertama. Aturannya: tandai satu a, satu b, dan satu c, lalu ulangi."
+},
+
+{
+t:["⊢","X","a","b","b","c","c","⊣"],
+h:1,
+m:"Tandai a pertama dengan X."
+},
+
+{
+t:["⊢","X","a","Y","b","c","c","⊣"],
+h:3,
+m:"Geser ke kanan, cari b pertama yang belum ditandai, tandai Y."
+},
+
+{
+t:["⊢","X","a","Y","b","Z","c","⊣"],
+h:5,
+m:"Geser lagi, cari c pertama, tandai Z."
+},
+
+{
+t:["⊢","X","a","Y","b","Z","c","⊣"],
+h:1,
+m:"Kembali ke kiri untuk mengulang."
+},
+
+{
+t:["⊢","X","X","Y","b","Z","c","⊣"],
+h:2,
+m:"Tandai a berikutnya dengan X."
+},
+
+{
+t:["⊢","X","X","Y","Y","Z","c","⊣"],
+h:4,
+m:"Tandai b berikutnya dengan Y."
+},
+
+{
+t:["⊢","X","X","Y","Y","Z","Z","⊣"],
+h:6,
+m:"Tandai c berikutnya dengan Z."
+},
+
+{
+t:["⊢","X","X","Y","Y","Z","Z","⊣"],
+h:7,
+m:"Tidak ada a, b, atau c yang tersisa, dan jumlahnya pas. Diterima!"
 }
-rq();
-// Video lokal MP4
-(function(){
-  const s = $("#screen");
-  s.innerHTML = `
-    <video controls playsinline preload="metadata">
-      <source src="Asset/Video%20Context%20Sensitive%20Grammar.mp4" type="video/mp4">
-      Browser kamu tidak mendukung pemutar video.
-    </video>
+
+];
+
+let ri=0;
+
+function rr(){
+
+  drawTape("recTape",RS[ri].t,RS[ri].h,[0,7]);
+
+  $("#recMsg").textContent=RS[ri].m;
+
+  $("#recNext").textContent=
+    ri>=RS.length-1?"↻ Ulangi dari awal":"Langkah berikutnya →";
+
+}
+
+$("#recNext").onclick=()=>{
+
+  ri=ri>=RS.length-1?0:ri+1;
+
+  rr();
+
+};
+
+rr();
+
+/* ==========================================
+   TURING MACHINE
+========================================== */
+
+const T0=["·","·","1","0","1","1","·","·","·","·"];
+
+let tp,th,tdone,timer;
+
+function rt(){
+
+  drawTape("tmTape",tp,th,null,true);
+
+}
+
+function tr(){
+
+  clearInterval(timer);
+
+  tp=T0.slice();
+
+  th=2;
+
+  tdone=false;
+
+  rt();
+
+  $("#tmMsg").textContent="Tekan Langkah untuk memulai.";
+
+}
+
+function ts(){
+
+  if(tdone) return false;
+
+  const c=tp[th];
+
+  if(c==="·"){
+
+    tdone=true;
+
+    $("#tmMsg").textContent=
+      "Kotak kosong, mesin berhenti. Hasilnya 0100: semua bit sudah terbalik.";
+
+    rt();
+
+    return false;
+
+  }
+
+  const w=c==="1"?"0":"1";
+
+  tp[th]=w;
+
+  th++;
+
+  $("#tmMsg").textContent=
+    "Membaca '"+c+"', menulis '"+w+"', geser ke kanan.";
+
+  rt();
+
+  return true;
+
+}
+
+$("#tmStep").onclick=()=>{
+
+  clearInterval(timer);
+
+  ts();
+
+};
+
+$("#tmReset").onclick=tr;
+
+$("#tmRun").onclick=()=>{
+
+  if(tdone) tr();
+
+  clearInterval(timer);
+
+  timer=setInterval(()=>{
+
+    if(!ts()) clearInterval(timer);
+
+  },700);
+
+};
+
+tr();
+
+/* ==========================================
+   QUIZ
+========================================== */
+
+const QZ=[
+
+{
+q:"Apa yang membuat Context Sensitive Grammar disebut 'peka konteks'?",
+
+o:[
+"Aturannya hanya boleh dipakai satu kali",
+"Penggantian simbol boleh bergantung pada simbol di sekitarnya",
+"Hasil penggantian boleh lebih pendek dari aslinya",
+"Tidak memakai aturan sama sekali"
+],
+
+a:1,
+
+e:"Pada aturan seperti aB → ab, B hanya berubah jadi b kalau di kirinya ada a. Itulah ketergantungan pada tetangga."
+
+},
+
+{
+q:"Bahasa mana yang bisa dibuat Context Sensitive Grammar, tapi tidak bisa oleh Context Free Grammar?",
+
+o:[
+"aaa… (a berulang)",
+"aabb (a dan b sama banyak)",
+"aabbcc (a, b, c sama banyak)",
+"((())) (kurung seimbang)"
+],
+
+a:2,
+
+e:"Tumpukan pada Context Free hanya bisa menjaga satu hitungan, jadi tidak cukup untuk menjaga a, b, dan c sekaligus."
+
+},
+
+{
+q:"Apa yang membedakan Linear Bounded Automata (LBA) dari mesin Turing?",
+
+o:[
+"LBA tidak punya kepala baca-tulis",
+"Pita LBA dibatasi sepanjang input, pita mesin Turing tidak terbatas",
+"LBA lebih kuat dari mesin Turing",
+"LBA tidak bisa menulis ulang isi kotak"
+],
+
+a:1,
+
+e:"Keduanya punya pita dan kepala. Bedanya, LBA tidak boleh keluar dari batas input, sedangkan mesin Turing punya pita tanpa batas."
+
+}
+
+];
+
+let qi=0;
+let qs=0;
+let qa=-1;
+
+function rq(){
+
+  const el=$("#quiz");
+
+  if(qi>=QZ.length){
+
+    el.innerHTML=`
+
+      <div class="card" style="background:#fff8d6">
+
+        <div style="font-size:45px;margin-bottom:10px">🏆</div>
+
+        <h3 style="font-size:28px;margin:0 0 10px">
+          Skor kamu: ${qs} dari ${QZ.length}
+        </h3>
+
+        <p>
+          ${qs===3
+            ?"Mantap, kamu sudah paham!"
+            :qs===2
+            ?"Hampir sempurna. Baca lagi bagian yang terlewat."
+            :"Tenang, coba baca ulang bagian di atas lalu ulangi kuisnya."
+          }
+        </p>
+
+        <button class="btn" id="qr">↻ Ulangi kuis</button>
+
+      </div>
+
+    `;
+
+    $("#qr").onclick=()=>{
+
+      qi=0;
+      qs=0;
+      qa=-1;
+
+      rq();
+
+    };
+
+    return;
+
+  }
+
+  const q=QZ[qi];
+
+  el.innerHTML=`
+
+    <p style="font-weight:900;color:#7c5cff">
+      SOAL ${qi+1} DARI ${QZ.length}
+    </p>
+
+    <div class="card" style="margin-bottom:18px;background:#fff">
+
+      <p style="margin:0;font-size:19px;font-weight:900">
+        ${q.q}
+      </p>
+
+    </div>
+
+    <div style="display:grid;gap:10px;max-width:720px">
+
+      ${q.o.map((t,i)=>`
+
+        <button
+          class="opt
+          ${qa>=0?(i===q.a?"ok":i===qa?"bad":""):""}"
+          data-i="${i}"
+          ${qa>=0?"disabled":""}
+        >
+          ${String.fromCharCode(65+i)}. ${t}
+        </button>
+
+      `).join("")}
+
+    </div>
+
+    ${qa>=0?`
+
+      <div class="card" style="margin-top:18px">
+
+        <p>
+          <b>${qa===q.a?"✓ Benar!":"✗ Belum tepat."}</b>
+          ${q.e}
+        </p>
+
+        <button class="btn" id="qn">
+          ${qi===QZ.length-1?"Lihat skor":"Soal berikutnya →"}
+        </button>
+
+      </div>
+
+    `:""}
+
   `;
+
+  el.querySelectorAll("[data-i]").forEach(b=>{
+
+    b.onclick=()=>{
+
+      qa=+b.dataset.i;
+
+      if(qa===q.a) qs++;
+
+      rq();
+
+    };
+
+  });
+
+  const n=$("#qn");
+
+  if(n){
+
+    n.onclick=()=>{
+
+      qi++;
+
+      qa=-1;
+
+      rq();
+
+    };
+
+  }
+
+}
+
+rq();
+
+/* ==========================================
+   LOCAL VIDEO
+========================================== */
+
+(function(){
+
+  const s=$("#screen");
+
+  s.innerHTML=`
+
+    <video controls playsinline preload="metadata">
+
+      <source
+        src="Asset/Video%20Context%20Sensitive%20Grammar.mp4"
+        type="video/mp4"
+      >
+
+      Browser kamu tidak mendukung pemutar video.
+
+    </video>
+
+  `;
+
 })();
+
+/* ==========================================
+   INITIALIZATION
+========================================== */
+
 fromHash();
+
 </script>
+
 </body>
 </html>
